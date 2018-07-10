@@ -13,7 +13,7 @@
                 e.preventDefault();
                 var current_package = $('.tp_extra_form_fields:last'),
                     new_package_id = new Date().getTime(),
-                    tmpl = wp.template('tp-hb-extra-room');
+                    tmpl = wp.template('wphb-extra-room');
                 tmpl = tmpl({id: new_package_id});
 
                 if (current_package.length === 0)

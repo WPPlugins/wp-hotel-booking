@@ -118,7 +118,7 @@
                     }
                 }).done(function (res) {
                     res = TPHB_Extra_Site.parseJSON(res);
-                    if (typeof res.status !== 'undefined' && res.status == 'success') {
+                    if (typeof res.status !== 'undefined' && res.status === 'success') {
                         HB_Booking_Cart.hb_add_to_cart_callback(res, function () {
                             var cart_table = $('#hotel-booking-payment, #hotel-booking-cart');
 
@@ -129,7 +129,7 @@
                                     var _tr = $(tr[y]),
                                         _cart_id = _tr.attr('data-cart-id'),
                                         _cart_parent_id = _tr.attr('data-parent-id');
-                                    if (_cart_id === res.package_id && _cart_parent_id == res.cart_id) {
+                                    if (_cart_id === res.package_id && _cart_parent_id === res.cart_id) {
                                         var _packages = $('tr.hb_checkout_item.package[data-cart-id="' + _cart_id + '"][data-parent-id="' + _cart_parent_id + '"]'),
                                             _additon_package = $('tr.hb_addition_services_title[data-cart-id="' + _cart_parent_id + '"]'),
                                             _tr_room = $('.hb_checkout_item:not(.package)[data-cart-id="' + _cart_parent_id + '"]'),
@@ -161,6 +161,8 @@
 
                             }
                         });
+
+	                    $('body').trigger('hb_remove_extra_to_cart');
                     }
                     // ajax stop effect
                     _overlay.hb_overlay_ajax_stop();

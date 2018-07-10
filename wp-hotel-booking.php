@@ -19,6 +19,7 @@ define( 'WPHB_PLUGIN_URL', plugins_url( '', __FILE__ ) );
 define( 'WPHB_VERSION', '1.9.7.4' );
 define( 'WPHB_BLOG_ID', get_current_blog_id() );
 define( 'WPHB_TEMPLATES', WPHB_PLUGIN_PATH . '/templates/' );
+define( 'TP_HB_EXTRA', __FILE__ );
 
 /**
  * Class WP_Hotel_Booking
@@ -46,8 +47,14 @@ class WP_Hotel_Booking {
 	 */
 	protected $_plugin_url = null;
 
+	/**
+	 * @var null
+	 */
 	public $cart = null;
 
+	/**
+	 * @var null
+	 */
 	public $user = null;
 
 	/**
