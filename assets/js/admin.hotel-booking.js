@@ -480,7 +480,9 @@
                 // remove room item
                 .on('click', '#booking_items .actions .remove', _self.remove_room)
                 // change qty
-                .on('change', '.hb_modal .booking-room-item .section select[name="qty"]', _self.change_qty)
+                .on('change', '.hb_modal .booking-room-item .section select[name="qty"]', _self.update_item)
+                // change field value
+                .on('change keyup', '.hb_modal .booking-room-item .hb-room-item-field', _self.update_item)
 
                 // on open trigger
                 .on('hb_modal_open', this.openCallback)
@@ -492,14 +494,9 @@
                 .on('hb_before_update_action', this.save_action);
         },
 
-        change_qty: function (e) {
+        update_item: function (e) {
             var _button = $('.form_footer button.hb_form_submit');
-
-            if (e.target.value) {
-                _button.removeAttr('disabled');
-            } else {
-                _button.prop('disabled', true);
-            }
+             _button.removeAttr('disabled');
         },
         edit_customer: function (e) {
             e.preventDefault();

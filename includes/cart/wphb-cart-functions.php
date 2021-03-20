@@ -68,7 +68,8 @@ if ( !function_exists( 'hb_get_cart_description' ) ) {
 		$cart        = WPHB_Cart::instance();
 		$description = array();
 		foreach ( $cart->get_rooms() as $room ) {
-			$description[] = sprintf( '%s (x %d)', $room->name, $room->quantity );
+			$quantity = ( $room->_external_data['quantity'] ) ? $room->_external_data['quantity'] : $room->quantity;
+			$description[] = sprintf( '%s (x %d)', $room->name, $quantity );
 		}
 		return join( ', ', $description );
 	}

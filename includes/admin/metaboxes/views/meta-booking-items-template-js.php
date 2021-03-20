@@ -46,9 +46,9 @@ defined( 'ABSPATH' ) || exit;
 					</div>
 					<div class="section">
 						<input type="text" name="check_in_date" class="check_in_date" value="{{ data.check_in_date }}" placeholder="<?php esc_attr_e( 'Check in', 'wp-hotel-booking' ); ?>" />
-						<input type="hidden" name="check_in_date_timestamp" value="{{ data.check_in_date_timestamp }}" />
+						<input type="hidden" name="check_in_date_timestamp" value="{{ data.check_in_date_timestamp }}" class="hb-room-item-field" />
 						<input type="text" name="check_out_date" class="check_out_date" value="{{ data.check_out_date }}" placeholder="<?php esc_attr_e( 'Check out', 'wp-hotel-booking' ); ?>" />
-						<input type="hidden" name="check_out_date_timestamp" value="{{ data.check_out_date_timestamp }}" />
+						<input type="hidden" name="check_out_date_timestamp" value="{{ data.check_out_date_timestamp }}" class="hb-room-item-field" />
 					</div>
 				<# } #>
 				<div class="section">
@@ -81,10 +81,10 @@ defined( 'ABSPATH' ) || exit;
 								<div class="section">
 									<label>
 										<# if ( item.selected === true ) { #>
-											<input type="checkbox" name="sub_items[{{ item.ID }}][checked]" checked />
+											<input type="checkbox" name="sub_items[{{ item.ID }}][checked]" checked class="hb-room-item-field" />
 											<input type="hidden" name="sub_items[{{ item.ID }}][order_item_id]" value="{{ item.order_item_id }}" />
 										<# } else { #>
-											<input type="checkbox" name="sub_items[{{ item.ID }}][checked]" />
+											<input type="checkbox" name="sub_items[{{ item.ID }}][checked]" class="hb-room-item-field" />
 										<# } #>
 										{{ item.title }}
 									</label>
@@ -92,10 +92,10 @@ defined( 'ABSPATH' ) || exit;
 								<# if ( item.respondent === 'number' ) { #>
 									<div class="section">
 										<?php _e( 'Quantity', 'wp-hotel-booking' ); ?>
-										<input name="sub_items[{{ item.ID }}][qty]" type="number" step="1" min="0" value="{{ item.qty }}" />
+										<input name="sub_items[{{ item.ID }}][qty]" type="number" step="1" min="0" value="{{ item.qty }}" class="hb-room-item-field" />
 									</div>
 								<# } else { #>
-									<input name="sub_items[{{ item.ID }}][qty]" type="hidden" value="{{ item.qty }}" />
+									<input name="sub_items[{{ item.ID }}][qty]" type="hidden" value="{{ item.qty }}" class="hb-room-item-field" />
 								<# } #>
 							</li>
 						<# } #>

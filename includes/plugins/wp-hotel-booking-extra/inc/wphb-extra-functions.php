@@ -19,7 +19,7 @@ if ( ! function_exists( 'tp_hb_extra_template_path' ) ) {
 	 * @return mixed
 	 */
 	function tp_hb_extra_template_path() {
-		return apply_filters( 'hb_extra_template_path', 'wp-hb-extra' );
+		return apply_filters( 'hb_extra_template_path', 'wp-hotel-booking-extra' );
 	}
 }
 

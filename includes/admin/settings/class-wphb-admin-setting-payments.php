@@ -45,14 +45,15 @@ if ( ! class_exists( 'WPHB_Admin_Setting_Payments' ) ) {
 							'title'		=> __( 'Cancel Payment', 'wp-hotel-booking' ),
 							'desc'		=> __( 'Cancel Payment after hour(s)', 'wp-hotel-booking' ),
 							'default'	=> 12,
-							'min'		=> 1,
+							'step'	    => 0.1,
+							'min'		=> 0.1,
 						),
 
 					array(
 							'type'		=> 'checkbox',
 							'id'		=> 'tp_hotel_booking_guest_checkout',
 							'title'		=> __( 'Process', 'wp-hotel-booking' ),
-							'desc'		=> __( 'Allows customers to checkout without creating an account.', 'wp-hotel-booking' ),
+							'desc'		=> __( 'Enable the option to allow guests checkout.', 'wp-hotel-booking' ),
 							'default'	=> 1
 						),
 

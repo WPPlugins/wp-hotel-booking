@@ -351,7 +351,7 @@ class WPHB_Product_Room_Base extends WPHB_Product_Abstract {
 		if ( $selected_plan ) {
 			$prices = $selected_plan->prices;
 			if ( $prices && isset( $prices[ date( 'w', $date ) ] ) ) {
-				$return = $prices[ date( 'w', $date ) ];
+				$return = floatval( $prices[ date( 'w', $date ) ] );
 				$return = $return + $return * $tax;
 			}
 		}
@@ -578,13 +578,15 @@ class WPHB_Product_Room_Base extends WPHB_Product_Abstract {
 		$resizer = WPHB_Reizer::getInstance();
 
 		$image = $resizer->process( $attachID, $size, $src );
+
 		if ( $image ) {
 			return $image;
 		} else {
 			$image = wp_get_attachment_image_src( $attachID, $default );
+
 			if ( $src ) {
 				return $image[0];
-			} else {
+			} else if ( $image ) {
 				return array(
 					$image[0],
 					$image[1],

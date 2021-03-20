@@ -64,7 +64,7 @@ if ( ! class_exists( 'HB_Room_Extra' ) ) {
 					$ext->price           = hb_format_price( $ext->amount_singular );
 					$ext->selected        = get_post_meta( $post_id, 'tp_hb_extra_room_selected', true );
 					$ext->required        = $package->required;
-					$results[ $post_id ]  = $ext;
+					$results[$post_id]    = $ext;
 				}
 
 			}
@@ -88,20 +88,20 @@ if ( ! class_exists( 'HB_Room_Extra' ) ) {
 				$id = $room;
 			}
 
-			if ( empty( self::$_instance[ $id ] ) ) {
-				return self::$_instance[ $id ] = new self( $post, $options );
-			} else {
-				$room = self::$_instance[ $id ];
+			if ( empty( self::$_instance[$id] ) ) {
+				return self::$_instance[$id] = new self( $post, $options );
+			} else if ( isset( $options ) ) {
+				$room = self::$_instance[$id];
 
 				if ( isset( $options['check_in_date'], $options['check_out_date'] )
-				     && ( ( $options['check_in_date'] !== $room->check_in_date ) || ( $options['check_out_date'] !== $room->check_out_date ) )
-				     || $room->quantity === false || $room->quantity != $options['quantity']
+					&& ( ( $options['check_in_date'] !== $room->check_in_date ) || ( $options['check_out_date'] !== $room->check_out_date ) )
+					|| $room->quantity === false || $room->quantity != $options['quantity']
 				) {
 					return new self( $post, $options );
 				}
 			}
 
-			return self::$_instance[ $id ];
+			return self::$_instance[$id];
 		}
 	}
 }

@@ -58,6 +58,11 @@ if ( ! class_exists( 'WPHB_Admin_Setting_General' ) ) {
 				),
 				array(
 					'type'  => 'select_page',
+					'id'    => 'tp_hotel_booking_go_page_after_booking',
+					'title' => __( 'Redirect to page after book', 'wp-hotel-booking' )
+				),
+				array(
+					'type'  => 'select_page',
 					'id'    => 'tp_hotel_booking_account_page_id',
 					'title' => __( 'Account Page', 'wp-hotel-booking' )
 				),

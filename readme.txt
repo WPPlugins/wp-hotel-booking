@@ -1,9 +1,9 @@
 === WP Hotel Booking ===
-Contributors: thimpress, leehld
+Contributors: thimpress, leehld, phamtungpth, thoakim
 Donate link: https://thimpress.com/
 Tags: hotel, booking, hotel booking, reservation, reservations
-Requires at least: 4.2
-Tested up to: 4.9.6
+Requires at least: 5.5.0
+Tested up to: 5.5.3
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -76,6 +76,79 @@ Yes.
 7. System settings
 
 == Changelog ==
+
+= 1.10.3 =
+~ Fix security CVE AC-2020-11-17-2
+
+= 1.10.2 =
+~ Fix compatible WP 5.5
+
+= 1.10.1 =
+- Fixed error PHP warming in cart and checkout page when empty price in Room.
+- Fixed error extra require can remove.
+- Fixed security stripe key
+- Add filter calculate tax for extra service
+
+= 1.10.0 =
+~ Fixed not save Additional Information when using HTML element
+
+= 1.9.10 =
+~ Fixed not save Regular price and gallery when edit single room
+
+= 1.9.9 =
+~ Fixed some bugs security.
+~ Fixed issue: "Check Availability" case choice room hasn't Addition package
+~ Fixed minor bugs
+~ Add option: Redirect to page after book room
+~ Fixed: only role Hotel manager, Booking Editor or Administrator can create manual order
+
+= 1.9.8.7 =
++ Fixed issue: not remove loading icon after the action done.
+
+= 1.9.8.6 =
++ Fixed bug not work with j.n.Y date format.
++ Added loading effect when searching rooms, selecting rooms, checking out.
+
+= 1.9.8.5 =
++ Fixed bug duplicate fields in settings pages.
++ Added more several hooks.
+
+= 1.9.8.4 =
++ Fixed the bug not displaying booking orders in the All tab.
+
+= 1.9.8.3 =
++ Fixed the bug when displaying the max children number in search form.
++ Minified several js and css files.
+
+= 1.9.8.2 =
++ Added couple hooks in Select Extra Options view.
+
+= 1.9.8.1 =
++ Corrected path to override the Extra options add-on.
++ Fixed the conflict issue which causes Content duplication when Yoase SEO On.
++ Fixed warning message when displaying the price with PHP7.
++ Corrected the text in Emails Settings.
++ Not display the Advanced Payment in the cart when it set as 0% or not set.
+
+= 1.9.8 =
++ Fixed bug when searching by room capacity.
++ Added loading effect to the button when choose the extra options.
+
+= 1.9.7.9 =
++ Changed the way of displaying the price when TAX included.
++ Fixed bug in Widget: Show title/label option not work.
++ Fixed bug: Required extra option not auto be added to cart when Custom Process option ON.
++ Fixed a small bug with Menu in Back End.
++ Updated several language texts.
+
+= 1.9.7.8 =
++ Fixed bug when searching rooms with other languages.
+
+= 1.9.7.7 =
++ Update cancel mail template
+
+= 1.9.7.6 =
++ Update filter search room
 
 = 1.9.7.5 =
 + Fix issue show unpublished extra room in search page

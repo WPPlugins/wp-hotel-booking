@@ -1,12 +1,14 @@
 <?php
-/*
-    Plugin Name: WP Hotel Booking
-    Plugin URI: http://thimpress.com/
-    Description: Full of professional features for a booking room system
-    Author: ThimPress
-    Version: 1.9.7.4
-    Author URI: http://thimpress.com
-*/
+/**
+ * Plugin Name: WP Hotel Booking
+ * Plugin URI: http://thimpress.com/
+ * Description: Full of professional features for a booking room system
+ * Author: ThimPress
+ * Version: 1.10.3
+ * Author URI: http://thimpress.com
+ * Text Domain: wp-hotel-booking
+ * Domain Path: /languages/
+ */
 
 /**
  * Prevent loading this file directly
@@ -16,10 +18,11 @@ defined( 'ABSPATH' ) || exit;
 define( 'WPHB_FILE', __FILE__ );
 define( 'WPHB_PLUGIN_PATH', dirname( __FILE__ ) );
 define( 'WPHB_PLUGIN_URL', plugins_url( '', __FILE__ ) );
-define( 'WPHB_VERSION', '1.9.7.4' );
+define( 'WPHB_VERSION', '1.10.2' );
 define( 'WPHB_BLOG_ID', get_current_blog_id() );
 define( 'WPHB_TEMPLATES', WPHB_PLUGIN_PATH . '/templates/' );
 define( 'TP_HB_EXTRA', __FILE__ );
+define( 'WPHB_DEBUG', 0 );
 
 /**
  * Class WP_Hotel_Booking
@@ -48,7 +51,7 @@ class WP_Hotel_Booking {
 	protected $_plugin_url = null;
 
 	/**
-	 * @var null
+	 * @var WPHB_Cart
 	 */
 	public $cart = null;
 
@@ -75,7 +78,7 @@ class WP_Hotel_Booking {
 		add_action( 'admin_init', array( $this, 'create_tables' ) );
 		register_activation_hook( plugin_basename( __FILE__ ), array( $this, 'install' ) );
 		register_deactivation_hook( plugin_basename( __FILE__ ), array( $this, 'uninstall' ) );
-		add_action( 'plugin_loaded', array( $this, 'install' ) );
+		//add_action( 'plugin_loaded', array( $this, 'install' ) );
 
 		add_action( 'init', array( $this, 'init' ), 20 );
 
@@ -162,6 +165,7 @@ class WP_Hotel_Booking {
 		$this->_include( 'includes/class-wphb-install.php' );
 
 		$this->_include( 'includes/class-wphb-gdpr.php' );
+		$this->_include( 'includes/class-wphb-helpers.php' );
 
 		if ( is_admin() ) {
 			$this->admin_includes();
@@ -301,6 +305,8 @@ class WP_Hotel_Booking {
 	 * Enqueue assets for the plugin
 	 */
 	public function enqueue_assets() {
+		$v_rand = uniqid();
+
 		$dependencies = array(
 			'jquery',
 			'jquery-ui-sortable',
@@ -314,15 +320,32 @@ class WP_Hotel_Booking {
 		wp_register_script( 'wp-admin-hotel-booking-select2', $this->plugin_url( 'assets/js/select2.min.js' ) );
 		if ( is_admin() ) {
 			$dependencies = array_merge( $dependencies, array( 'backbone' ) );
-			wp_register_style( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/css/admin.tp-hotel-booking.min.css' ) );
-			wp_register_script( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/js/admin.hotel-booking.js' ), $dependencies );
+			$screen       = get_current_screen();
+			if ( $screen->base === 'edit-tags' && ( $screen->taxonomy === 'hb_room_type' || $screen->taxonomy === 'hb_room_capacity' ) ) {
+				wp_register_script( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/js/admin.room-taxonomies.js' ), $dependencies, false, true );
+			}
+
+			if ( WPHB_DEBUG ) {
+				wp_register_style( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/css/admin.tp-hotel-booking.css' ), array(), $v_rand );
+				wp_register_script( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/js/admin.hotel-booking.js' ), $dependencies, $v_rand );
+			} else {
+				wp_register_style( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/css/admin.tp-hotel-booking.min.css' ), array(), WPHB_VERSION );
+				wp_register_script( 'wp-admin-hotel-booking', $this->plugin_url( 'assets/js/admin.hotel-booking.min.js' ), $dependencies, WPHB_VERSION );
+			}
+
+
 			wp_localize_script( 'wp-admin-hotel-booking', 'hotel_booking_i18n', hb_admin_i18n() );
 			wp_register_script( 'wp-admin-hotel-booking-moment', $this->plugin_url( 'assets/js/moment.min.js' ), $dependencies );
 			wp_register_script( 'wp-admin-hotel-booking-fullcalendar', $this->plugin_url( 'assets/js/fullcalendar.min.js' ), $dependencies );
 			wp_register_style( 'wp-admin-hotel-booking-fullcalendar', $this->plugin_url( 'assets/css/fullcalendar.min.css' ) );
 		} else {
-			wp_register_style( 'wp-hotel-booking', $this->plugin_url( 'assets/css/hotel-booking.css' ) );
-			wp_register_script( 'wp-hotel-booking', $this->plugin_url( 'assets/js/hotel-booking.js' ), $dependencies, false, true );
+			if ( WPHB_DEBUG ) {
+				wp_register_style( 'wp-hotel-booking', $this->plugin_url( 'assets/css/hotel-booking.css' ), array(), $v_rand );
+				wp_register_script( 'wp-hotel-booking', $this->plugin_url( 'assets/js/hotel-booking.js' ), $dependencies, $v_rand, true );
+			} else {
+				wp_register_style( 'wp-hotel-booking', $this->plugin_url( 'assets/css/hotel-booking.min.css' ), array(), WPHB_VERSION );
+				wp_register_script( 'wp-hotel-booking', $this->plugin_url( 'assets/js/hotel-booking.min.js' ), $dependencies, WPHB_VERSION, true );
+			}
 
 			wp_localize_script( 'wp-hotel-booking', 'hotel_booking_i18n', hb_i18n() );
 

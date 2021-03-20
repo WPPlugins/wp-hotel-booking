@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit(); ?>
     <tr>
         <th><?php _e( 'Room', 'wp-hotel-booking' ) ?></th>
         <th><?php _e( 'Check in', 'wp-hotel-booking' ) ?></th>
-        <th><?php _e( 'Check out', 'wp-hotel-booking' ) ?></th>
+        <th><?php echo _x( 'Check out', 'Email Template', 'wp-hotel-booking' ) ?></th>
         <th><?php _e( '#', 'wp-hotel-booking' ) ?></th>
         <th><?php _e( 'Price', 'wp-hotel-booking' ) ?></th>
     </tr>

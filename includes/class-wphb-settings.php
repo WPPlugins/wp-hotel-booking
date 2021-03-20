@@ -79,8 +79,8 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 			if ( strpos( $name, 'tp_hotel_booking_' ) === 0 ) {
 				$name = str_replace( 'tp_hotel_booking_', '', $name );
 			}
-			if ( ! empty( $this->_options[ $name ] ) ) {
-				return $this->_options[ $name ];
+			if ( ! empty( $this->_options[$name] ) ) {
+				return $this->_options[$name];
 			}
 
 			return $default;
@@ -97,7 +97,7 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 		public function set( $name, $value ) {
 			// update option
 			update_option( $this->_option_prefix . $name, $value );
-			$this->_options[ $name ] = $value;
+			$this->_options[$name] = $value;
 
 			// allow hook
 			do_action( 'hb_update_settings_' . $name, $name, $value );
@@ -126,7 +126,7 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 		 */
 		public function remove( $name ) {
 			if ( array_key_exists( $name, $this->_options ) ) {
-				unset( $this->_options[ $name ] );
+				unset( $this->_options[$name] );
 			}
 
 			return $this->_options;
@@ -178,10 +178,10 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 					if ( ! $option_key ) {
 						continue;
 					}
-					if ( is_string( $v ) ) {
-						$_POST[ $k ] = sanitize_text_field( $v );
-					}
-					$this->set( $option_key, $_POST[ $k ] );
+
+					$v = WPHB_Helpers::sanitize_params_submitted( $v );
+
+					$this->set( $option_key, $v );
 				}
 			}
 			$this->update();
@@ -200,8 +200,8 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 			);
 			if ( $options = $wpdb->get_results( $query ) ) {
 				foreach ( $options as $option ) {
-					$name                    = str_replace( $this->_option_prefix, '', $option->option_name );
-					$this->_options[ $name ] = maybe_unserialize( $option->option_value );
+					$name                  = str_replace( $this->_option_prefix, '', $option->option_name );
+					$this->_options[$name] = maybe_unserialize( $option->option_value );
 				}
 			}
 
@@ -229,7 +229,7 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 			if ( $fields ) {
 				$options = array();
 				foreach ( $fields as $k => $v ) {
-					$options[ $v ] = $this->get( $v );
+					$options[$v] = $this->get( $v );
 				}
 				$return = json_encode( $options );
 			} else {
@@ -256,11 +256,30 @@ if ( ! class_exists( 'WPHB_Settings' ) ) {
 			if ( ! $prefix || ! is_string( $prefix ) ) {
 				$prefix = 'tp_hotel_booking_';
 			}
-			if ( empty( self::$_instances[ $prefix ] ) ) {
-				self::$_instances[ $prefix ] = new self( $prefix, $default );
+			if ( empty( self::$_instances[$prefix] ) ) {
+				self::$_instances[$prefix] = new self( $prefix, $default );
 			}
 
-			return self::$_instances[ $prefix ];
+			return self::$_instances[$prefix];
+		}
+
+		/**
+		 * Get page redirect option
+		 *
+		 * @return string
+		 */
+		public function getPageRedirect() {
+			$redirectPage            = '';
+			$idPageCart              = (int) get_option( 'tp_hotel_booking_cart_page_id', 0 );
+			$idPageRedirectAfterBook = (int) get_option( 'tp_hotel_booking_go_page_after_booking', 0 );
+
+			if ( $idPageRedirectAfterBook > 0 ) {
+				$redirectPage = get_the_permalink( $idPageRedirectAfterBook );
+			} elseif ( $idPageCart > 0 ) {
+				$redirectPage = get_the_permalink( $idPageCart );
+			}
+
+			return $redirectPage;
 		}
 	}
 }

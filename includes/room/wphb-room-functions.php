@@ -35,6 +35,7 @@ if ( ! function_exists( 'hb_room_get_pricing_plans' ) ) {
 					plans.room_id = %d
 					AND room.post_type = %s
 					AND room.post_status = %s
+				ORDER BY plan_id DESC
 			", $room_id, 'hb_room', 'publish' );
 
 		$cols  = $wpdb->get_results( $sql );
@@ -43,10 +44,10 @@ if ( ! function_exists( 'hb_room_get_pricing_plans' ) ) {
 		foreach ( $cols as $k => $plan ) {
 			$pl = new stdClass;
 
-			$pl->ID     = $plan->plan_id;
-			$pl->start  = $plan->start_time;
-			$pl->end    = $plan->end_time;
-			$pl->prices = maybe_unserialize( $plan->pricing );
+			$pl->ID    = $plan->plan_id;
+			$pl->start = $plan->start_time;
+			$pl->end   = $plan->end_time;
+			$pl->prices    = maybe_unserialize( $plan->pricing );
 
 			$plans[ $plan->plan_id ] = $pl;
 		}

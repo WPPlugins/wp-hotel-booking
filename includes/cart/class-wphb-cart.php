@@ -197,11 +197,11 @@ class WPHB_Cart {
 	/**
 	 * Add to cart
 	 *
-	 * @param null  $post_id
+	 * @param null $post_id
 	 * @param array $params
-	 * @param int   $qty
-	 * @param null  $group_post_id
-	 * @param bool  $asc
+	 * @param int $qty
+	 * @param null $group_post_id
+	 * @param bool $asc
 	 *
 	 * @return mixed|null|string|WP_Error
 	 */
@@ -515,7 +515,7 @@ class WPHB_Cart {
 			return;
 		}
 
-		if ( ! isset( $_POST['hb_cart_field'] ) || ! wp_verify_nonce( sanitize_text_field( $_POST['hb_cart_field'] ), 'hb_cart_field' ) ) {
+		if ( ! isset( $_POST['hb_cart_field'] ) || ! wp_verify_nonce( sanitize_key($_POST['hb_cart_field'] ), 'hb_cart_field' ) ) {
 			return;
 		}
 
@@ -568,13 +568,13 @@ class WPHB_Cart {
 		if ( is_array( $rooms ) && $rooms ) {
 			foreach ( $rooms as $cart_id => $room ) {
 				$cart_item = WP_Hotel_Booking::instance()->cart->get_cart_item( $cart_id );
-				$total     += $cart_item->amount;
+				$total     += ( hb_get_tax_settings() ) ? $cart_item->amount_exclude_tax : $cart_item->amount;
 			}
 		}
 
-		if ( $tax = hb_get_tax_settings() ) {
+		/*if ( $tax = hb_get_tax_settings() ) {
 			$total = $total / ( 1 + $tax );
-		}
+		}*/
 
 		//		echo '<pre>';
 		//		var_dump( $this->get_rooms() );
@@ -617,7 +617,7 @@ class WPHB_Cart {
 	 */
 	function get_advance_payment() {
 		$total = $this->get_total();
-		if ( $advance_payment = hb_get_advance_payment() ) {
+		if ( ! empty( hb_get_advance_payment() ) && ( $advance_payment = hb_get_advance_payment() ) < 100 ) {
 			$total = $total * $advance_payment / 100;
 		}
 

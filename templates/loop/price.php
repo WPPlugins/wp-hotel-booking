@@ -24,12 +24,14 @@ $prices        = isset( $prices->prices ) ? $prices->prices : array();
 ?>
 
 <?php if ( $prices ) {
-	$min = min( $prices );
-	$max = max( $prices );
+	$min_price = is_numeric( min( $prices ) ) ? min( $prices ) : 0;
+	$max_price = is_numeric( max( $prices ) ) ? max( $prices ) : 0;
+	$min = $min_price + ( hb_price_including_tax() ? ( $min_price * hb_get_tax_settings() ) : 0 );
+	$max = $max_price + ( hb_price_including_tax() ? ( $max_price * hb_get_tax_settings() ) : 0 );
 	?>
 
     <div class="price">
-        <span class="title-price"><?php _e( 'Price', 'wp-hotel-booking' ); ?></span>
+        <span class="title-price"><?php _e( 'Price from', 'wp-hotel-booking' ); ?></span>
 
 		<?php if ( $price_display === 'max' ) { ?>
             <span class="price_value price_max"><?php echo hb_format_price( $max ) ?></span>

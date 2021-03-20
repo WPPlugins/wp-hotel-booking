@@ -217,14 +217,12 @@
 		return true;
 	}
 
-	function stripeSubmit(form) {
-		var pl_key = 'pk_test_HHukcwWCsD7qDFWKKpKdJeOT';
-		if (typeof TPBooking_Payment_Stripe !== 'undefined') {
-			pl_key = TPBooking_Payment_Stripe.stripe_publish;
-		}
+	var el_stripe_publish;
+	var strip_publish_string = '';
 
+	function stripeSubmit(form) {
 		var handler = StripeCheckout.configure({
-			key   : pl_key,
+			key   : strip_publish_string,
 			image : 'https://stripe.com/img/documentation/checkout/marketplace.png',
 			locale: 'auto',
 			token : function (token) {
@@ -258,7 +256,7 @@
 		var data = {};
 		var payment_data = form.serializeArray();
 		var button = form.find('button[type="submit"]');
-
+		var old_text = button.html();
 		$.each(payment_data, function (index, obj) {
 			data[obj.name] = obj.value;
 		});
@@ -271,10 +269,11 @@
 			type      : 'POST',
 			dataType  : 'html',
 			beforeSend: function () {
-				button.addClass('hb_loading');
+				button.attr('disabled', 'disabled');
+				button.html('<span class="lds-ring"><span></span><span></span><span></span><span></span></span>' + button.html());
 			}
 		}).done(function (res) {
-			button.removeClass('hb_loading');
+			button.html(old_text);
 			res = parseJSON(res);
 
 			if (typeof res.result !== 'undefined' && res.result == 'success') {
@@ -284,7 +283,7 @@
 				alert(res.message);
 			}
 		}).fail(function () {
-			button.removeClass('hb_loading');
+			button.html(old_text);
 		});
 	}
 
@@ -292,6 +291,7 @@
 		var action = window.location.href.replace(/\?.*/, '');
 		form.attr('action', action);
 		var button = form.find('button[type="submit"]');
+		var old_text = button.html();
 		if (form.triggerHandler('hotel_booking_place_order') !== false) {
 			$.ajax({
 				type      : 'POST',
@@ -299,10 +299,11 @@
 				data      : form.serialize(),
 				dataType  : 'text',
 				beforeSend: function () {
-					button.addClass('hb_loading');
+					button.attr('disabled', 'disabled');
+					button.html('<span class="lds-ring"><span></span><span></span><span></span><span></span></span>' + button.html());
 				},
 				success   : function (code) {
-					button.removeClass('hb_loading');
+					button.html(old_text);
 					try {
 						var response = parseJSON(code);
 						if (response.result === 'success') {
@@ -317,7 +318,7 @@
 					}
 				},
 				error     : function () {
-					button.removeClass('hb_loading');
+					button.html(old_text);
 					hotel_checkout_fetch_error([hotel_booking_i18n.waring.try_again]);
 				}
 
@@ -484,11 +485,11 @@
 		add_to_cart                 : function () {
 			var searchResult = $('form.hb-search-room-results');
 
-			// searchResult.each(function () {
 			$(document).on('submit', 'form.hb-search-room-results', function (event) {
 				event.preventDefault();
 				var _form = $(this),
 					button = _form.find('.hb_add_to_cart'),
+					old_text = button.html(),
 					select = _form.find('.number_room_select'),
 					number_room_select = _form.find('.number_room_select option:selected').val(),
 					room_title = _form.find('.hb-room-name');
@@ -496,15 +497,17 @@
 				$('.number_room_select').removeClass('hotel_booking_invalid_quantity');
 				if (typeof number_room_select === 'undefined' || number_room_select === '') {
 					select.addClass('hotel_booking_invalid_quantity');
-					//message
-					room_title.find('.hb_success_message').remove();
-					room_title.append('<label class="hb_success_message">' + hotel_booking_i18n.waring.room_select + '</label>');
-					var timeOut = setTimeout(function () {
-						room_title.find('.hb_success_message').remove();
+					room_title.find('.hb-message').remove();
+					room_title.append('<label class="hb-message error">' + hotel_booking_i18n.waring.room_select + '</label>');
+
+					setTimeout(function () {
+						room_title.find('.hb-message').remove();
 					}, 2000);
+
 					return false;
 				}
 				var data = $(this).serializeArray();
+
 				$.ajax({
 					url       : hotel_settings.ajax,
 					type      : 'POST',
@@ -512,38 +515,38 @@
 					dataType  : 'html',
 					beforeSend: function () {
 						// _form.hb_overlay_ajax_start();
-						button.addClass('hb_loading');
+						button.attr('disabled', 'disabled');
+						button.html('<span class="lds-ring"><span></span><span></span><span></span><span></span></span>' + button.html());
+						//button.addClass('hb_loading');
 					},
-					success   : function (code) {
-						_form.hb_overlay_ajax_stop();
-						code = parseJSON(code);
-						if (typeof code.message !== 'undefined') {
+					success   : function (result) {
+						var rs = parseJSON(result);
 
-							//message
-							room_title.find('.hb_success_message').remove();
-							room_title.append('<div class="hb_success_message">' + code.message + '</div>');
-							var timeOut = setTimeout(function () {
-								room_title.find('.hb_success_message').remove();
-							}, 3000);
-						}
-
-						if (typeof code.status !== 'undefined' && code.status === 'success') {
-
-							// update woo cart when add room to cart
-							$('body').trigger('hb_added_item_to_cart');
-							// add message successfully
-							if (typeof code.redirect !== 'undefined' && code.redirect) {
-								window.location.href = code.redirect;
+						if (typeof rs.status !== 'undefined') {
+							if (typeof rs.message !== 'undefined') {
+								room_title.find('.hb-message').remove();
+								room_title.append('<div class="hb-message ' + rs.status + '">' + rs.message + '</div>');
+								var timeOut = setTimeout(function () {
+									room_title.find('.hb_success_message').remove();
+								}, 3000);
 							}
-						} else {
-							alert(code.message);
+
+							if (rs.status === 'success') {
+								// update woo cart when add room to cart
+								$('body').trigger('hb_added_item_to_cart');
+
+								if (typeof rs.redirect !== 'undefined' && rs.redirect) {
+									window.location.href = rs.redirect;
+								}
+							}
 						}
 
-						if (typeof code.id !== 'undefined') {
-							HB_Booking_Cart.hb_add_to_cart_callback(code);
+						if (typeof rs.id !== 'undefined') {
+							HB_Booking_Cart.hb_add_to_cart_callback(rs);
 						}
-						button.removeClass('hb_loading');
 
+						button.html(old_text);
+						button.removeAttr('disabled');
 						if (_form.find('.hb_search_add_to_cart').length) {
 							if (!_form.find('.hb_search_add_to_cart .hb_view_cart').length) {
 								button.after('<a href="' + hotel_booking_i18n.cart_url + '" class="hb_button hb_view_cart">' + hotel_booking_i18n.view_cart + '</a>');
@@ -551,18 +554,22 @@
 						}
 					},
 					error     : function () {
-						// searchResult.hb_overlay_ajax_stop();
-						button.removeClass('hb_loading');
+						button.html(old_text);
 						alert(hotel_booking_i18n.waring.try_again);
+					},
+					complete  : function () {
+						_form.hb_overlay_ajax_stop();
 					}
 				});
 				return false;
 			});
-			// });
 		},
 		add_extra_to_cart           : function () {
 			$(document).on('submit', 'form.hb-select-extra-results', function (event) {
 				event.preventDefault();
+				var submit_button = $(document).find('button.hb_button');
+				submit_button.attr('disabled', 'disabled');
+				submit_button.html('<span class="lds-ring"><span></span><span></span><span></span><span></span></span>' + submit_button.html());
 				var data = $(this).serializeArray();
 
 				$.ajax({
@@ -653,6 +660,14 @@
 	};
 
 	$(document).ready(function () {
+		el_stripe_publish = $('input[name=htb_stripe_publish]');
+
+		if (el_stripe_publish.length) {
+			strip_publish_string = el_stripe_publish.val();
+
+			el_stripe_publish.val('');
+		}
+
 		HB_Booking_Cart.init();
 		$.datepicker.setDefaults({dateFormat: hotel_booking_i18n.date_time_format});
 		// $.datepicker.setDefaults({dateFormat: 'mm/dd/yy'});
@@ -801,7 +816,8 @@
 				dataType  : 'html',
 				data      : data,
 				beforeSend: function () {
-					button.addClass('hb_loading');
+					button.attr('disabled', 'disabled');
+					button.html('<span class="lds-ring"><span></span><span></span><span></span><span></span></span>' + button.html());
 				},
 				success   : function (response) {
 					response = parseJSON(response);

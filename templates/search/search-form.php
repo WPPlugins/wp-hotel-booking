@@ -6,7 +6,7 @@
  *
  * @author  ThimPress, leehld
  * @package WP-Hotel-Booking/Templates
- * @version 1.9.6
+ * @version 1.9.7
  */
 
 /**
@@ -27,10 +27,12 @@ $uniqid         = uniqid();
 	$atts = array();
 	if ( $args && isset( $args['atts'] ) ) {
 		$atts = $args['atts'];
-	}
+	} elseif ( isset($args) ) {
+		$atts = $args;
+    }
 
 	if ( ! isset( $atts['show_title'] ) || strtolower( $atts['show_title'] ) === 'true' ) { ?>
-        <h3><?php _e( 'Search your room', 'wp-hotel-booking' ); ?></h3>
+        <h3><?php _e( 'Check Availability', 'wp-hotel-booking' ); ?></h3>
 	<?php } ?>
 
     <form name="hb-search-form" action="<?php echo hb_get_url(); ?>"

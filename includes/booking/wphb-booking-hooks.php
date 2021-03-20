@@ -34,14 +34,20 @@ if ( ! function_exists( 'hotel_booking_create_booking' ) ) {
 add_action( 'hotel_booking_change_cancel_booking_status', 'hotel_booking_change_cancel_booking_status', 10, 1 );
 if ( ! function_exists( 'hotel_booking_change_cancel_booking_status' ) ) {
 	function hotel_booking_change_cancel_booking_status( $booking_id ) {
-		global $wpdb;
+ 		$booking_status = get_post_status( $booking_id );
+		$oder_woo_id =  get_post_meta( $booking_id, '_hb_woo_order_id', true );
 
-		$booking_status = get_post_status( $booking_id );
-		if ( $booking_status === 'hb-pending' ) {
-			wp_update_post( array(
+  		if ( $booking_status === 'hb-pending' ) {
+ 			wp_update_post( array(
 				'ID'          => $booking_id,
 				'post_status' => 'hb-cancelled'
 			) );
+
+ 			// cancel order woocommerce
+			if ( class_exists( 'WooCommerce' ) ) {
+				$order = new WC_Order($oder_woo_id);
+				$order->update_status('wc-cancelled', 'order_note');
+			}
 		}
 	}
 }
@@ -138,7 +144,7 @@ if ( ! function_exists( 'hb_customer_place_order_email' ) ) {
 
 		// admin place order email
 		$admin_email              = $settings->get( 'email_new_booking_recipients', get_option( 'admin_email' ) );
-		$admin_subject            = '[{site_title}] New customer booking ({booking_number}) - {booking_date}';
+		$admin_subject            = __( '[{site_title}] New customer booking ({booking_number}) - {booking_date}', 'wp-hotel-booking' );
 		$admin_email_heading      = __( 'New customer booking', 'wp-hotel-booking' );
 		$admin_email_heading_desc = __( 'You have a new booking room', 'wp-hotel-booking' );
 
@@ -188,7 +194,7 @@ if ( ! function_exists( 'hb_customer_email_order_changes_status' ) ) {
 			// send admin uer
 			$enable = hb_settings()->get( 'email_new_booking_enable' );
 			if ( $enable ) {
-				hb_new_booking_email( $booking_id );
+				hb_completed_booking_email( $booking_id );
 			}
 		} else if ( $new_status == 'cancelled' ) {
 			// send customer email
@@ -208,9 +214,9 @@ if ( ! function_exists( 'hb_customer_email_order_changes_status' ) ) {
  *
  * @param int $booking_id
  */
-if ( ! function_exists( 'hb_new_booking_email' ) ) {
+if ( ! function_exists( 'hb_completed_booking_email' ) ) {
 
-	function hb_new_booking_email( $booking_id = null ) {
+	function hb_completed_booking_email( $booking_id = null ) {
 		if ( ! $booking_id ) {
 			return;
 		}
@@ -219,7 +225,7 @@ if ( ! function_exists( 'hb_new_booking_email' ) ) {
 
 		$to                 = $settings->get( 'email_new_booking_recipients', get_option( 'admin_email' ) );
 		$subject            = $settings->get( 'email_new_booking_subject', '[{site_title}] Reservation completed ({booking_number}) - {booking_date}' );
-		$email_heading      = $settings->get( 'email_new_booking_heading', __( 'New Booking Payment', 'wp-hotel-booking' ) );
+		$email_heading      = $settings->get( 'email_new_booking_heading', __( 'New Booking Completed', 'wp-hotel-booking' ) );
 		$email_heading_desc = $settings->get( 'email_new_booking_heading_desc', __( 'The customer has completed the transaction', 'wp-hotel-booking' ) );
 		$format             = $settings->get( 'email_new_booking_format', 'html' );
 
@@ -279,6 +285,20 @@ if ( ! function_exists( 'hb_new_customer_booking_email' ) ) {
 			'booking' => $booking,
 			'options' => hb_settings()
 		) );
+
+		$find = array(
+			'booking-date'   => '{booking_date}',
+			'booking-number' => '{booking_number}',
+			'site-title'     => '{site_title}'
+		);
+
+		$replace = array(
+			'booking-date'   => date_i18n( 'd.m.Y', strtotime( date( 'd.m.Y' ) ) ),
+			'booking-number' => $booking->get_booking_number(),
+			'site-title'     => wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES )
+		);
+
+		$email_subject = str_replace( $find, $replace, $email_subject );
 
 		wp_mail( $booking->customer_email, $email_subject, stripslashes( $email_content ), $headers );
 		// if ( $fo = fopen( WPHB_PLUGIN_PATH . '/customer-booking.html', 'w+' ) ) {

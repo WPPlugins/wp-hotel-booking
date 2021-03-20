@@ -64,9 +64,9 @@ if ( ! function_exists( 'hb_get_template_part' ) ) {
  * Get other templates passing attributes and including the file.
  *
  * @param string $template_name
- * @param array  $args          (default: array())
+ * @param array $args (default: array())
  * @param string $template_path (default: '')
- * @param string $default_path  (default: '')
+ * @param string $default_path (default: '')
  *
  * @return void
  */
@@ -110,7 +110,7 @@ if ( ! function_exists( 'hb_get_template' ) ) {
  *
  * @param string $template_name
  * @param string $template_path (default: '')
- * @param string $default_path  (default: '')
+ * @param string $default_path (default: '')
  *
  * @return string
  */
@@ -169,11 +169,11 @@ if ( ! function_exists( 'hb_lightbox_assets_lightbox2' ) ) {
 		wp_enqueue_script( 'lightbox2', WP_Hotel_Booking::instance()->plugin_url( 'includes/libraries/lightbox/lightbox2/js/lightbox.min.js' ) );
 		wp_enqueue_style( 'lightbox2', WP_Hotel_Booking::instance()->plugin_url( 'includes/libraries/lightbox/lightbox2/css/lightbox.min.css' ) );
 		?>
-		<script type="text/javascript">
-			jQuery(function () {
+        <script type="text/javascript">
+            jQuery(function () {
 
-			});
-		</script>
+            });
+        </script>
 		<?php
 
 	}
@@ -563,10 +563,13 @@ if ( ! function_exists( 'hb_setup_shortcode_page_content' ) ) {
 
 		if ( ! $page_id ) {
 			return $content;
-		}
+		}//echo'<pre>';print_r(hb_get_page_id( 'rooms' ));die;
 
 		if ( hb_get_page_id( 'rooms' ) == $page_id ) {
-			$content = '[' . apply_filters( 'hotel_booking_rooms_shortcode_tag', 'hotel_booking_rooms' ) . ']';
+			$current_content = get_post( $page_id )->post_content;
+			if ( strpos( $current_content, '[hotel_booking_rooms' ) === false ) {
+				$content = '[' . apply_filters( 'hotel_booking_rooms_shortcode_tag', 'hotel_booking_rooms' ) . ']';
+			}
 		} else if ( hb_get_page_id( 'cart' ) == $page_id ) {
 			$content = '[' . apply_filters( 'hotel_booking_cart_shortcode_tag', 'hotel_booking_cart' ) . ']';
 		} else if ( hb_get_page_id( 'checkout' ) == $page_id ) {
@@ -606,7 +609,7 @@ if ( ! function_exists( 'hotel_booking_edit_room_link' ) ) {
 		if ( $user_id = get_current_user_id() ) {
 			$user = get_user_by( 'id', $user_id );
 			if ( $user->has_cap( 'edit_hb_rooms' ) ) { ?>
-				<a href="<?php echo get_edit_post_link( get_the_ID() ); ?>"><?php _e( 'Edit', 'wp-hotel-booking' ); ?></a>
+                <a href="<?php echo get_edit_post_link( get_the_ID() ); ?>"><?php _e( 'Edit', 'wp-hotel-booking' ); ?></a>
 				<?php
 			}
 		}

@@ -89,24 +89,39 @@ if ( ! class_exists( 'HB_Extra_Cart' ) ) {
 		 * @param bool $object
 		 */
 		public function ajax_added_cart( $cart_id, $cart_item, $posts, $object = false ) {
-			if ( empty( $posts['hb_optional_quantity_selected'] ) || empty( $posts['hb_optional_quantity'] ) ) {
+			$selected_quantity = $turn_on = array();
+
+			$room_extra = HB_Room_Extra::instance( absint( $_POST['room-id'] ) );
+			$room_extra = $room_extra->get_extra();
+
+			foreach ( $room_extra as $key => $extra ) {
+				if ( $extra->required ) {
+					$selected_quantity[ $key ] = '1';
+					$turn_on[ $key ]           = 'on';
+				}
+			}
+
+			if ( ( empty( $posts['hb_optional_quantity_selected'] ) || empty( $posts['hb_optional_quantity'] ) ) && empty( $selected_quantity ) ) {
 				return;
 			}
 
 			remove_action( 'hotel_booking_added_cart', array( $this, 'ajax_added_cart' ), 10 );
 
-			if ( $posts['hb_optional_quantity_selected'] ) {
-				$selected_quantity = $posts['hb_optional_quantity'];
-				$turn_on           = $posts['hb_optional_quantity_selected'];
+			if ( $posts['hb_optional_quantity_selected'] || ! empty( $selected_quantity ) ) {
+
+				if ( $posts['hb_optional_quantity_selected'] ) {
+					$selected_quantity = $posts['hb_optional_quantity'] + $selected_quantity;
+					$turn_on           = $posts['hb_optional_quantity_selected'] + $turn_on;
+				}
 
 				foreach ( $selected_quantity as $extra_id => $qty ) {
-					// param
 					$param = array(
 						'product_id'     => $extra_id,
 						'parent_id'      => $cart_id,
 						'check_in_date'  => $object ? $cart_item->check_in_date : $cart_item['check_in_date'],
 						'check_out_date' => $object ? $cart_item->check_out_date : $cart_item['check_out_date'],
 					);
+
 					if ( array_key_exists( $extra_id, $turn_on ) ) {
 						WP_Hotel_Booking::instance()->cart->add_to_cart( $extra_id, $param, $qty );
 						do_action( 'hb_add_extra_to_cart', $extra_id, $param, $qty );
@@ -116,6 +131,7 @@ if ( ! class_exists( 'HB_Extra_Cart' ) ) {
 					}
 				}
 			}
+
 			add_action( 'hotel_booking_added_cart', array( $this, 'ajax_added_cart' ), 10, 3 );
 		}
 
@@ -176,7 +192,8 @@ if ( ! class_exists( 'HB_Extra_Cart' ) ) {
 				if ( ! isset( $cart_item->parent_id ) ) {
 					foreach ( $cart_contents as $id => $item ) {
 						if ( isset( $item->parent_id ) && $item->parent_id === $parent_id ) {
-							$cart_contents[ $parent_id ]->amount += $item->amount;
+							$cart_contents[ $parent_id ]->amount             += $item->amount;
+							$cart_contents[ $parent_id ]->amount_exclude_tax += $item->amount_exclude_tax;
 						}
 					}
 				}
@@ -200,7 +217,7 @@ if ( ! class_exists( 'HB_Extra_Cart' ) ) {
 				) );
 			}
 
-			$cart_id = sanitize_text_field( $_POST['cart_id'] );
+			$cart_id = sanitize_text_field( wp_unslash( $_POST['cart_id'] ) );
 
 			// cart item is exists
 			if ( $package_item = WP_Hotel_Booking::instance()->cart->get_cart_item( $cart_id ) ) {
@@ -540,17 +557,15 @@ if ( ! class_exists( 'HB_Extra_Cart' ) ) {
 		 * @param $order_item_id
 		 */
 		public function admin_add_package_order( $order_id, $order_item_id ) {
-			if ( ! isset( $_POST ) ) {
+			$sub_items_data = hb_get_order_item_meta( $order_item_id, 'addition_package_items', true );
+			$sub_items      = unserialize( $sub_items_data );
+
+			if ( ! isset( $sub_items ) || $sub_items == '' || ! $sub_items ) {
 				return;
 			}
 
-			if ( ! isset( $_POST['sub_items'] ) ) {
-				return;
-			}
-
-			$sub_items      = $_POST['sub_items'];
-			$check_in_date  = isset( $_POST['check_in_date_timestamp'] ) ? $_POST['check_in_date_timestamp'] : '';
-			$check_out_date = isset( $_POST['check_out_date_timestamp'] ) ? $_POST['check_out_date_timestamp'] : '';
+			$check_in_date  = hb_get_order_item_meta( $order_item_id, 'check_in_date', true );
+			$check_out_date = hb_get_order_item_meta( $order_item_id, 'check_out_date', true );
 
 			foreach ( $sub_items as $product_id => $optional ) {
 				if ( isset( $optional['checked'] ) && $optional['checked'] === 'on' ) {
