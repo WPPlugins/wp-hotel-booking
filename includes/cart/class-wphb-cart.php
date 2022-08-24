@@ -187,8 +187,8 @@ class WPHB_Cart {
 	function load_booking() {
 		// load customer session object
 		if ( $this->booking_sessions && $this->booking_sessions->session ) {
-			if ( isset( $this->booking_sessions->session['booking_id'] ) ) {
-				$this->booking_id = $this->booking_sessions->session['booking_id'];
+			if ( isset( $this->booking_sessions->session->booking_id ) ) {
+				$this->booking_id = $this->booking_sessions->session->booking_id;
 			}
 			$this->booking_id = apply_filters( 'hotel_booking_load_booking_from_session', $this->booking_id );
 		}
@@ -519,8 +519,9 @@ class WPHB_Cart {
 			return;
 		}
 
-		$cart_number   = (array) $_POST['hotel_booking_cart'];
-		$cart_contents = $this->get_cart_contents();
+		$cart_number_post = (array) $_POST['hotel_booking_cart'];
+		$cart_number      = WPHB_Helpers::sanitize_params_submitted( $cart_number_post );
+		$cart_contents    = $this->get_cart_contents();
 		foreach ( $cart_number as $cart_id => $qty ) {
 			// if not in array keys $cart_contents
 			if ( ! array_key_exists( $cart_id, $cart_contents ) ) {
