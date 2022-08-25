@@ -35,9 +35,9 @@ class HB_Widget_Search extends WP_Widget {
 	 * @return void
 	 */
 	public function widget( $args, $instance ) {
-		echo sprintf( '%s', $args['before_widget'] );
+		WPHB_Helpers::print( sprintf( '%s', $args['before_widget'] ) );
 		if ( $title = apply_filters( 'widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base ) ) {
-			echo sprintf( '%s', $args['before_title'] . $title . $args['after_title'] );
+			echo esc_html( sprintf( '%s', $args['before_title'] . $title . $args['after_title'] ) );
 		}
 
 		// check show title search form
@@ -50,8 +50,10 @@ class HB_Widget_Search extends WP_Widget {
 		if ( isset( $instance['show_label'] ) ) {
 			$show_label = $instance['show_label'];
 		}
-		echo do_shortcode( '[hotel_booking widget_search="' . true . '" show_title="' . $show_title . '" show_label="' . $show_label . '"]' );
-		echo sprintf( '%s', $args['after_widget'] );
+		WPHB_Helpers::print(
+			do_shortcode( esc_html( '[hotel_booking widget_search="' . true . '" show_title="' . $show_title . '" show_label="' . $show_label . '"]' ) )
+        );
+		WPHB_Helpers::print( sprintf( '%s', $args['after_widget'] ) );
 	}
 
 	/**
@@ -68,7 +70,7 @@ class HB_Widget_Search extends WP_Widget {
 			<?php $title_id = $this->get_field_id( 'title' ); ?>
             <label for="<?php echo esc_attr( $title_id ); ?>"><?php _e( 'Title:', 'wp-hotel-booking' ); ?></label>
             <input class="widefat" id="<?php echo esc_attr( $title_id ); ?>"
-                   name="<?php echo esc_html( $this->get_field_name( 'title' ) ); ?>" type="text"
+                   name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text"
                    value="<?php echo esc_attr( $title ); ?>">
         </p>
         <!--show title, label form-->
@@ -76,14 +78,14 @@ class HB_Widget_Search extends WP_Widget {
 			<?php $title_id = $this->get_field_id( 'show_title' ); ?>
             <input type="checkbox" id="<?php echo esc_attr( $title_id ); ?>"
                    name="<?php echo esc_attr( $this->get_field_name( 'show_title' ) ); ?>"
-                   value="true"<?php printf( '%s', $checked_title ); ?>>
+                   value="true"<?php echo esc_attr( $checked_title ); ?>>
             <label for="<?php echo esc_attr( $title_id ); ?>"><?php _e( 'Show title search form', 'wp-hotel-booking' ) ?></label>
         </p>
         <p>
 			<?php $label_id = $this->get_field_id( 'show_label' ); ?>
             <input type="checkbox" id="<?php echo esc_attr( $label_id ); ?>"
                    name="<?php echo esc_attr( $this->get_field_name( 'show_label' ) ); ?>"
-                   value="true"<?php printf( '%s', $checked_label ); ?>>
+                   value="true"<?php echo esc_attr( $checked_label ); ?>>
             <label for="<?php echo esc_attr( $label_id ); ?>"><?php _e( 'Show label search form', 'wp-hotel-booking' ) ?></label>
         </p>
 		<?php
