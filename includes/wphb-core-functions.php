@@ -107,62 +107,18 @@ if ( ! function_exists( 'hotel_booking_get_room_available' ) ) {
 				$qty = ! empty( min( $arr_qty_available ) ) ? min( $arr_qty_available ) : 1;
 			}
 
-			// global $wpdb;
-
-			// $not = $wpdb->prepare(
-			// "
-			// SELECT SUM( meta.meta_value ) FROM {$wpdb->hotel_booking_order_itemmeta} AS meta
-			// LEFT JOIN {$wpdb->hotel_booking_order_items} AS order_item ON order_item.order_item_id = meta.hotel_booking_order_item_id
-			// LEFT JOIN {$wpdb->hotel_booking_order_itemmeta} AS room ON order_item.order_item_id = room.hotel_booking_order_item_id
-			// LEFT JOIN {$wpdb->hotel_booking_order_itemmeta} AS checkin ON order_item.order_item_id = checkin.hotel_booking_order_item_id
-			// LEFT JOIN {$wpdb->hotel_booking_order_itemmeta} AS checkout ON order_item.order_item_id = checkout.hotel_booking_order_item_id
-			// LEFT JOIN {$wpdb->posts} AS booking ON booking.ID = order_item.order_id
-			// WHERE
-			// meta.meta_key = %s
-			// AND room.meta_value = %d
-			// AND room.meta_key = %s
-			// AND checkin.meta_key = %s
-			// AND checkout.meta_key = %s
-			// AND (
-			// ( checkin.meta_value >= %d AND checkin.meta_value < %d )
-			// OR  ( checkout.meta_value > %d AND checkout.meta_value <= %d )
-			// OR  ( checkin.meta_value <= %d AND checkout.meta_value > %d )
-			// )
-			// AND booking.post_type = %s
-			// AND booking.post_status = %s
-			// AND order_item.order_id NOT IN( %s )
-			// ",
-			// 'qty',
-			// $room_id,
-			// 'product_id',
-			// 'check_in_date',
-			// 'check_out_date',
-			// $args['check_in_date'],
-			// $args['check_out_date'],
-			// $args['check_in_date'],
-			// $args['check_out_date'],
-			// $args['check_in_date'],
-			// $args['check_out_date'],
-			// 'hb_booking',
-			// 'hb-completed',
-			// implode( ',', $args['excerpt'] )
-			// );
-
-			// $sql = $wpdb->prepare(
-			// "
-			// SELECT number.meta_value AS qty FROM $wpdb->postmeta AS number
-			// INNER JOIN $wpdb->posts AS hb_room ON hb_room.ID = number.post_id
-			// WHERE
-			// number.meta_key = %s
-			// AND hb_room.ID = %d
-			// AND hb_room.post_type = %s
-			// ",
-			// '_hb_num_of_rooms',
-			// $room_id,
-			// 'hb_room'
-			// );
-
-			// $qty = absint( $wpdb->get_var( $sql ) ) - absint( $wpdb->get_var( $not ) );
+			$blocked_id = get_post_meta( $room_id, 'hb_blocked_id', true );
+			if ( ! empty( $blocked_id ) ) {
+				$date_blocked = get_post_meta( $blocked_id, 'hb_blocked_time', false );
+				if ( ! empty( $date_blocked ) ) {
+					foreach ( $date_blocked as $date ) {
+						if ( $date >= strtotime( $checkin ) && $date <= strtotime( $checkout ) ){
+							$qty = 0;
+							break;
+						}
+					}
+				}
+			}
 
 			if ( $qty === 0 ) {
 				$errors->add( 'zero', __( 'This room is not available.', 'wp-hotel-booking' ) );

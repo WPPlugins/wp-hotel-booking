@@ -1776,7 +1776,24 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 
 		if ( $search = $wpdb->get_results( $query ) ) {
 			foreach ( $search as $k => $p ) {
-				$room                        = WPHB_Room::instance(
+				$blocked_id = get_post_meta( $p->ID, 'hb_blocked_id', true );
+				if ( ! empty( $blocked_id ) ) {
+					$flag = false;
+					$date_blocked = get_post_meta( $blocked_id, 'hb_blocked_time', false );
+					if ( ! empty( $date_blocked ) ) {
+						foreach ( $date_blocked as $date ) {
+							if ( $date >= $check_in_date_to_time && $date <= $check_out_date_to_time ){
+								$flag = true;
+								break;
+							}
+						}
+					}
+					if ( $flag ) {
+						unset( $search[$k] );
+						continue;
+					}
+				}
+				$room = WPHB_Room::instance(
 					$p,
 					array(
 						'check_in_date'  => date( 'm/d/Y', $check_in_date_to_time ),

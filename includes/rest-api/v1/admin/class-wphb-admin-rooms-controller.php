@@ -171,54 +171,42 @@ class WPHB_REST_Admin_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 			if ( empty( $start ) || empty( $end ) ) {
 				throw new Exception( esc_html__( 'Error: Timer invalid.', 'wp-hotel-booking' ) );
 			}
-
-			$period = new DatePeriod(
-				new DateTime( $start ),
-				new DateInterval( 'P1D' ),
-				new DateTime( $end )
+			$args      = array(
+				'post_type'  => 'hb_booking',
+				'posts_per_page' => -1
 			);
-			foreach ( $period as $key => $value ) {
-				// get list order
-				$args      = array(
-					'post_type'  => 'hb_booking',
-					'date_query' => array(
-						'year'     => date( 'Y', strtotime( $value->format( 'Y-m-d' ) ) ),
-						'monthnum' => date( 'm', strtotime( $value->format( 'Y-m-d' ) ) ),
-						'day'      => date( 'd', strtotime( $value->format( 'Y-m-d' ) ) ),
-					),
-					'compare'    => '=',
-					'column'     => 'post_date',
-				);
-				$the_query = new WP_Query( $args );
-				if ( $the_query->have_posts() ) :
-					while ( $the_query->have_posts() ) :
-						$the_query->the_post();
-						$order = get_post( get_the_ID() );
-						if ( ! empty( $order ) ) {
-							$rooms = hb_get_order_items( get_the_ID() );
-							foreach ( $rooms as $room ) {
-								$data_item = hb_get_order_item_meta( $room->order_item_id );
-								$status    = get_post_status( $room->ID ?? 0 );
-								$data[]    = array(
-									'title'           => $room->order_item_name,
-									'start'           => date( 'Y-m-d', ( $data_item['check_in_date'][0] ) ),
-									'end'             => date( 'Y-m-d', ( $data_item['check_out_date'][0] + ( 24 * 60 * 60 ) ) ),
-									'data_item'       => $data_item,
-									'backgroundColor' => array_key_exists( $status, $color_status ) ? $color_status[ $status ] : '#2eb0d1',
-									'borderColor'     => array_key_exists( $status, $color_status ) ? $color_status[ $status ] : '#2eb0d1',
-									'data_order'      => array(
-										'id'         => $order->ID,
-										'link_edit'  => get_edit_post_link( $order->ID ),
-										'order_date' => date( 'm/d/Y H:i:s', strtotime( $order->post_date ) ),
-										'title'      => $room->order_item_name,
-										'total'      => hb_format_price( hb_get_order_item_meta( $room->order_item_id, 'total', true ), hb_get_currency_symbol( get_option( 'tp_hotel_booking_currency', 'USD' ) ) ),
-									),
-								);
-							};
-						}
-					endwhile;
-				endif;
-			};
+			$the_query = new WP_Query( $args );
+			if ( $the_query->have_posts() ) :
+				while ( $the_query->have_posts() ) :
+					$the_query->the_post();
+					$order = get_post( get_the_ID() );
+					if ( ! empty( $order ) ) {
+						$rooms = hb_get_order_items( get_the_ID() );
+						foreach ( $rooms as $room ) {
+							$data_item = hb_get_order_item_meta( $room->order_item_id );
+							$status    = get_post_status( $room->ID ?? 0 );
+							// if ( $data_item['check_in_date'][0] < strtotime($start) || $data_item['check_out_date'][0] > strtotime($end) ) {
+							// 	continue;
+							// } 
+							$data[]    = array(
+								'title'           => $room->order_item_name,
+								'start'           => date( 'Y-m-d', ( $data_item['check_in_date'][0] ) ),
+								'end'             => date( 'Y-m-d', ( $data_item['check_out_date'][0] + ( 24 * 60 * 60 ) ) ),
+								'data_item'       => $data_item,
+								'backgroundColor' => array_key_exists( $status, $color_status ) ? $color_status[ $status ] : '#2eb0d1',
+								'borderColor'     => array_key_exists( $status, $color_status ) ? $color_status[ $status ] : '#2eb0d1',
+								'data_order'      => array(
+									'id'         => $order->ID,
+									'link_edit'  => get_edit_post_link( $order->ID ),
+									'order_date' => date( 'm/d/Y H:i:s', strtotime( $order->post_date ) ),
+									'title'      => $room->order_item_name,
+									'total'      => hb_format_price( hb_get_order_item_meta( $room->order_item_id, 'total', true ), hb_get_currency_symbol( get_option( 'tp_hotel_booking_currency', 'USD' ) ) ),
+								),
+							);
+						};
+					}
+				endwhile;
+			endif;
 
 			if ( ! empty( $data ) ) {
 				$response->data   = $data;

@@ -5,7 +5,7 @@ Tags: hotel, booking, hotel booking, reservation, reservations
 Requires at least: 5.6
 Requires PHP: 7.0
 Tested up to: 6.0
-Stable tag: trunk
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,11 @@ Yes.
 7. System settings
 
 == Changelog ==
+
+= 2.0.1 (2022-10-08) =
+~ Fixed: the user can book a range of days that includes a disabled date.
+~ Fixed: error calendar manage.
+~ Fixed: security authorisation and CSRF checks in place when updating its settings.
 
 = 2.0.0 (2022-10-06) =
 ~ Added: function check date available check booking room.
