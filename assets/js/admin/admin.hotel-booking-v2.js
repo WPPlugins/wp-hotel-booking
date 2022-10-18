@@ -450,8 +450,6 @@ const CalendarManager = () => {
             });
 
             const htmlShow = (info) => {
-                const checkindate = info.event.extendedProps?.data_item?.check_in_date;
-                const checkoutdate = info.event.extendedProps?.data_item?.check_out_date;
                 const html = 
                 '<div id="popup-events">' + 
                     '<div id="popup-container">' + 
@@ -473,11 +471,11 @@ const CalendarManager = () => {
                                     '</div>'+
                                     '<div class="info_detail_left">' +
                                         '<span id="heading">Check in date: </span><br>' +
-                                        '<span id="details">'+ new Date( checkindate * 1000 ).toLocaleDateString("en-US")  +'</span>' +
+                                        '<span id="details">'+ info.event.extendedProps?.data_order?.start_date_popup  +'</span>' +
                                     '</div>'+
                                     '<div class="info_detail_right">' +
                                         '<span id="heading">Check out date: </span><br>' +
-                                        '<span id="details">'+ new Date( checkoutdate * 1000 ).toLocaleDateString("en-US") +'</span>' +
+                                        '<span id="details">'+ info.event.extendedProps?.data_order?.end_date_popup +'</span>' +
                                     '</div>'+
                                 '</div>'+
                                 '<div class="pricing">' +
@@ -585,21 +583,7 @@ const toggleDeposit = () => {
             ele.classList.add('blocked');
         }
     });
-    const selectEvent = document.querySelector('#deposit_room select[name="_hb_deposit_type"]');
-
-    if(selectEvent == null) return;
-    const amout  = document.querySelector('#deposit_room input[name="_hb_deposit_amount"]');
-
-    selectEvent.addEventListener('change',function(e) {
-        console.log(e.target.value);
-        if ( this.value == 'percent' ) {
-            amout.setAttribute('max', 100);
-        } else{
-            amout.setAttribute('max', 100000000);
-        }
-    });
 }
-
 
 document.addEventListener( 'DOMContentLoaded', () => {
     MetaboxRoomTabs();

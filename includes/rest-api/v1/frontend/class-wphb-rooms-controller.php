@@ -69,6 +69,15 @@ class WPHB_REST_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 		$limit           = hb_settings()->get( 'posts_per_page', 8 );
 
 		try {
+			$date_format = get_option('date_format');
+
+			if ( strpos($check_in_date, '/' ) !== false ) {
+				$check_in_date = DateTime::createFromFormat( $date_format , $check_in_date)->format('F j, Y');
+			}
+
+			if ( strpos( $check_out_date, '/' ) !== false ) {
+				$check_out_date = DateTime::createFromFormat( $date_format, $check_out_date)->format('F j, Y');
+			}
 
 			$atts = array(
 				'check_in_date'  => $check_in_date,
@@ -79,8 +88,9 @@ class WPHB_REST_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 				'widget_search'  => false,
 				'hb_page'        => $paged,
 			);
-
+			
 			$results    = hb_search_rooms( $atts );
+			// print_r($results);die;
 			$total_page = ceil( $results['total'] / $limit );
 
 			if ( empty( $results ) || empty( $results['data'] ) ) {
@@ -134,6 +144,16 @@ class WPHB_REST_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 				$extra_selected[ $extra['extraID'] ]     = 'on';
 				$extra_selected_qty[ $extra['extraID'] ] = $extra['qty'];
 			}
+		}
+
+		$date_format = get_option('date_format');
+
+		if ( strpos($check_in_date, '/' ) !== false ) {
+			$check_in_date = DateTime::createFromFormat( $date_format , $check_in_date)->format('F j, Y');
+		}
+
+		if ( strpos( $check_out_date, '/' ) !== false ) {
+			$check_out_date = DateTime::createFromFormat( $date_format, $check_out_date)->format('F j, Y');
 		}
 
 		$args_room = array(

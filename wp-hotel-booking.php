@@ -4,7 +4,7 @@
  * Plugin URI: http://thimpress.com/
  * Description: Full of professional features for a booking room system
  * Author: ThimPress
- * Version: 2.0.1
+ * Version: 2.0.2
  * Author URI: http://thimpress.com
  * Text Domain: wp-hotel-booking
  * Domain Path: /languages/
@@ -513,6 +513,7 @@ class WP_Hotel_Booking {
 				meta_key        : {
 					prefix: '_hb_'
 				},
+				date_format : '<?php echo get_option('date_format'); ?>',
 				nonce           : '<?php echo esc_html( wp_create_nonce( 'hb_booking_nonce_action' ) ); ?>',
 				timezone        : '<?php echo esc_html( current_time( 'timestamp' ) ); ?>',
 				min_booking_date: <?php echo esc_html( $min_booking_date ); ?>,

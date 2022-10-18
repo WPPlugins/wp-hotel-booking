@@ -45,10 +45,11 @@ if ( $room_extra ) { ?>
 										<label for="<?php echo esc_attr( 'hb-ex-room-' . $post_id . '-' . $key ); ?>"><?php printf( '%s', $extra->title ); ?></label>
 									</div>
 									<p>
-									<?php
-									global $wp_embed;
-									echo $wp_embed->autoembed( $extra->description );
-									?>
+										<?php
+											remove_all_filters('the_content');
+											$description = apply_filters( 'the_content', $extra->description );
+											echo str_replace( ']]>', ']]&gt;', $description );
+										?>
 									</p>
 								</div>
 								<div class="hb_extra_detail_price">

@@ -216,7 +216,6 @@ if ( ! class_exists( 'WP_Hotel_Booking_Room_Extension' ) ) {
 				$checkoutdate_text = sanitize_text_field( $_POST['check_out_date'] );
 				$checkoutdate      = absint( $_POST['check_out_date_timestamp'] );
 			}
-
 			// valid request and require field
 			if ( empty( $errors ) ) {
 				$qty = hotel_booking_get_room_available(

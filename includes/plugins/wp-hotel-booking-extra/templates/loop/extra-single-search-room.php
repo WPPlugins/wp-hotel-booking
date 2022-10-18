@@ -46,6 +46,7 @@ $room_extra = $room_extra->get_extra();
 								</div>
 								<p>
 									<?php
+									remove_all_filters('the_content');
 									$description = apply_filters( 'the_content', $extra->description );
 									echo str_replace( ']]>', ']]&gt;', $description );
 									?>

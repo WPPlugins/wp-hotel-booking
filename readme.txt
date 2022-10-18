@@ -5,7 +5,7 @@ Tags: hotel, booking, hotel booking, reservation, reservations
 Requires at least: 5.6
 Requires PHP: 7.0
 Tested up to: 6.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,14 @@ Yes.
 7. System settings
 
 == Changelog ==
+
+= 2.0.2 (2022-10-18) =
+~ Fixed: coupon function.
+~ Updated: library moment, select2 js to latest.
+~ Show dates booked on calendar by Date format.
+~ Fixed: styles Archive rooms.
+~ Fixed: styles review star on detail room.
+~ Fixed: error check available room very slow when change format date.
 
 = 2.0.1 (2022-10-08) =
 ~ Fixed: the user can book a range of days that includes a disabled date.

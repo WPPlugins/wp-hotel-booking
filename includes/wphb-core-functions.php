@@ -81,6 +81,8 @@ if ( ! function_exists( 'hotel_booking_get_room_available' ) ) {
 			}
 		}
 
+		
+
 		// $valid is false
 		if ( $valid === false ) {
 			return $errors;
@@ -91,14 +93,16 @@ if ( ! function_exists( 'hotel_booking_get_room_available' ) ) {
 			$checkin   = gmdate( 'Y-m-d', absint( $args['check_in_date'] ) );
 			$checkout  = gmdate( 'Y-m-d', absint( $args['check_out_date'] ) );
 			$date_next = $checkin;
+			
 			while ( $date_next <= $checkout ) {
-				$date_next = strtotime( gmdate( 'Y-m-d', strtotime( $date_next . ' +1 day' ) ) );
-				if ( array_key_exists( $date_next, $room_available_date ) ) {
-					if ( $room_available_date[ $date_next ] >= 1 ) {
-						$room_available_date[ $date_next ] = $room_available_date[ $date_next ] - 1;
-						$arr_qty_available[]               = $room_available_date[ $date_next ];
+				$timeStamp = strtotime( $date_next );
+				if ( array_key_exists( $timeStamp, $room_available_date ) ) {
+					if ( $room_available_date[ $timeStamp ] >= 1 ) {
+						$room_available_date[ $timeStamp ] = $room_available_date[ $timeStamp ] - 1;
+						$arr_qty_available[]               = $room_available_date[ $timeStamp ];
 					}
 				}
+				$date_next = gmdate( 'Y-m-d', strtotime( $date_next . ' +1 day' ) );
 			}
 
 			$qty = get_post_meta( $room_id, '_hb_num_of_rooms', true );

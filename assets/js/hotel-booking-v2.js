@@ -131,8 +131,8 @@ const formSearchRooms = ( forms, skeleton , wrapperResult ) => {
         event.preventDefault();
         const checkinDate = forms.querySelector('input[name="check_in_date"]').value;
         const checkoutDate = forms.querySelector('input[name="check_out_date"]').value;
-        const countAdults = forms.querySelector('select[name="adults_capacity"]') ? forms.querySelector('select[name="adults_capacity"]').value : 1;
-        const maxChild = forms.querySelector('select[name="max_child"]') ? forms.querySelector('select[name="max_child"]').value : 1;
+        const countAdults = forms.querySelector('select[name="adults_capacity"]') ? forms.querySelector('select[name="adults_capacity"]').value : 0;
+        const maxChild = forms.querySelector('select[name="max_child"]') ? forms.querySelector('select[name="max_child"]').value : 0;
         const paged = forms.querySelector('input[name="paged"]') ? forms.querySelector('input[name="paged"]').value : 1;
         const btn = forms.querySelector('button.wphb-button');
         btn && btn.classList.add('wphb_loading');
@@ -341,8 +341,8 @@ const checkAvaliableRooms = () => {
             e.preventDefault();
             const checkinDate = form.querySelector('input[name="check_in_date"]').value;
             const checkoutDate = form.querySelector('input[name="check_out_date"]').value;
-            const countAdults = form.querySelector('select[name="adults_capacity"]') ? form.querySelector('select[name="adults_capacity"]').value : 1;
-            const maxChild = form.querySelector('select[name="max_child"]') ? form.querySelector('select[name="max_child"]').value : 1;
+            const countAdults = form.querySelector('select[name="adults_capacity"]') ? form.querySelector('select[name="adults_capacity"]').value : 0;
+            const maxChild = form.querySelector('select[name="max_child"]') ? form.querySelector('select[name="max_child"]').value : 0;
             const paged = form.querySelector('input[name="paged"]') ? form.querySelector('input[name="paged"]').value : 1;
 
             if ( checkinDate === '' || checkoutDate === '' ) {

@@ -1018,6 +1018,10 @@ if ( ! function_exists( 'hb_date_time_format_js' ) ) {
 			case 'F j, Y':
 				$return = 'MM dd, yy';
 				break;
+				
+			case 'j F Y':
+				$return = 'dd MM yy';
+				break;
 
 			case 'd.m.Y':
 				$return = 'dd.mm.yy';
@@ -1793,6 +1797,7 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 						continue;
 					}
 				}
+
 				$room = WPHB_Room::instance(
 					$p,
 					array(

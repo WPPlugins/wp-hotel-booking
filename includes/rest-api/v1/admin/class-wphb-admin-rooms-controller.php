@@ -175,6 +175,8 @@ class WPHB_REST_Admin_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 				'post_type'  => 'hb_booking',
 				'posts_per_page' => -1
 			);
+
+			$format_time = get_option('date_format');
 			$the_query = new WP_Query( $args );
 			if ( $the_query->have_posts() ) :
 				while ( $the_query->have_posts() ) :
@@ -198,9 +200,11 @@ class WPHB_REST_Admin_Rooms_Controller extends WPHB_Abstract_REST_Controller {
 								'data_order'      => array(
 									'id'         => $order->ID,
 									'link_edit'  => get_edit_post_link( $order->ID ),
-									'order_date' => date( 'm/d/Y H:i:s', strtotime( $order->post_date ) ),
+									'order_date' => gmdate( $format_time, strtotime( $order->post_date ) ),
 									'title'      => $room->order_item_name,
 									'total'      => hb_format_price( hb_get_order_item_meta( $room->order_item_id, 'total', true ), hb_get_currency_symbol( get_option( 'tp_hotel_booking_currency', 'USD' ) ) ),
+									'start_date_popup' => gmdate( $format_time, $data_item['check_in_date'][0] ),
+									'end_date_popup'   => gmdate( $format_time, $data_item['check_out_date'][0] ),
 								),
 							);
 						};

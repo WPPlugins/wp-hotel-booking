@@ -342,7 +342,7 @@
 #hb_room_reviews .hb-rating-input {
     margin-bottom: 20px;
     width: 75px;
-    max-width: 75px;
+    max-width: 100px;
 }
 
 .rating-input {
@@ -505,7 +505,7 @@
     max-width:100% !important;
     padding: 0;
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     flex-wrap: wrap;
 }
 

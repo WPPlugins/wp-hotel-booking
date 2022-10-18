@@ -23,6 +23,12 @@ form[name="hb-admin-settings-form"] select,
 form[name="hb-admin-settings-form"] input[type="text"] {
 	width: 25em;
 }
+form[name="hb-admin-settings-form"] button.select2-selection__clear{
+	margin-right: 18px;
+    border: unset;
+    background: none;
+    top: 3px;
+} 
 
 form[name="hb-admin-settings-form"] ul.hb-admin-sub-tab{
 	display: block;

@@ -412,17 +412,21 @@
         $('.form-field .hb-form-field-input select').select2(
             { width: 'auto' }
         );
-
+        
+        // deposit single room
         const elemDeposit = $('#deposit_room select[name="_hb_deposit_type"]');
         if( elemDeposit === null ) return;
+
         const amount = $('#deposit_room input[name="_hb_deposit_amount"]');
         if( amount === null ) return
+
         const type = elemDeposit.find('option:selected').val();
         if ( type == 'percent' ) {
             amount.attr('max', '100');
         } else {
             amount.attr('max', '10000000000');
         }
+
         elemDeposit.on('change',function(e){
             const type = $(this).find('option:selected').val();
             if ( type == 'percent' ) {
@@ -431,7 +435,32 @@
                 amount.attr('max', '10000000000');
             }
         });
-            
+
+        //end deposit single room
+
+        //coupon post type
+        const elemCoupon = $('#coupon_settings select[name="_hb_coupon_discount_type"]');
+        if( elemCoupon === null ) return;
+
+        const amountCoupon = $('#coupon_settings input[name="_hb_coupon_discount_value"]');
+        if( amountCoupon === null ) return
+
+        const typeCoupon = elemDeposit.find('option:selected').val();
+        if ( typeCoupon == 'percent_cart' ) {
+            amountCoupon.attr('max', '100');
+        } else {
+            amountCoupon.attr('max', '10000000000');
+        }
+        
+        elemCoupon.on('change',function(e){
+            const typeCoupon = $(this).find('option:selected').val();
+            if ( typeCoupon == 'percent_cart' ) {
+                amountCoupon.attr('max', '100');
+            } else {
+                amountCoupon.attr('max', '10000000000');
+            }
+        });
+        //end coupon post type
        
             
 

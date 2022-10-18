@@ -44,7 +44,8 @@ $uniqid         = uniqid();
 				<div class="hb-form-field-input hb_input_field">
 					<input type="text" name="check_in_date" id="check_in_date_<?php echo esc_attr( $uniqid ); ?>"
 						   class="hb_input_date_check" value="<?php echo esc_attr( $check_in_date ); ?>"
-						   placeholder="<?php _e( 'Arrival Date', 'wp-hotel-booking' ); ?>"/>
+						   placeholder="<?php _e( 'Arrival Date', 'wp-hotel-booking' ); ?>"
+						   autocomplete="off"/>
 				</div>
 			</li>
 
@@ -53,7 +54,8 @@ $uniqid         = uniqid();
 				<div class="hb-form-field-input hb_input_field">
 					<input type="text" name="check_out_date" id="check_out_date_<?php echo esc_attr( $uniqid ); ?>"
 						   class="hb_input_date_check" value="<?php echo esc_attr( $check_out_date ); ?>"
-						   placeholder="<?php _e( 'Departure Date', 'wp-hotel-booking' ); ?>"/>
+						   placeholder="<?php _e( 'Departure Date', 'wp-hotel-booking' ); ?>"
+						   autocomplete="off"/>
 				</div>
 			</li>
 

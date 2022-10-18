@@ -58,8 +58,9 @@ $cart_item = $cart->get_cart_item( $cart_id );
 					</div>
 					<p class="description">
 						<?php
-						global $wp_embed;
-						echo $wp_embed->autoembed( $extra->description );
+							remove_all_filters('the_content');
+							$description = apply_filters( 'the_content', $extra->description );
+							echo str_replace( ']]>', ']]&gt;', $description );
 						?>
 					</p>
 				</li>
