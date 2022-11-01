@@ -81,6 +81,11 @@ class WPHB_Checkout {
 			// initialize Booking object
 			$booking = WPHB_Booking::instance( $booking_id );
 		}
+		
+		if ( $booking_id ) {
+			// update booking info meta post
+			WPHB_Booking::instance( $booking_id )->update_room_booking( $booking_id );
+		}
 
 		do_action( 'hb_new_booking', $booking_id );
 		return $booking_id;
@@ -140,9 +145,6 @@ class WPHB_Checkout {
 					'postcode'   => isset( $_POST['postal_code'] ) ? sanitize_text_field( $_POST['postal_code'] ) : '',
 				);
 				$this->process_customter( $data_customer );
-
-				// update booking info meta post
-				WPHB_Booking::instance( $booking_id )->update_room_booking( $booking_id );
 
 			} else {
 				hb_send_json(

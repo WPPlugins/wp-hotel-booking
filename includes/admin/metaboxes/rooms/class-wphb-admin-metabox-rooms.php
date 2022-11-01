@@ -315,86 +315,12 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 				return;
 			}
 			parent::render( $post );
-			$post_id = $post->ID;
-			?>
-			<div class="wphb-meta-box__inner" >
-				<div class="wphb-meta-box__room-tab">
-					<ul class="wphb-meta-box__room-tab__tabs">
-						<?php
-						foreach ( $this->metabox( $post_id ) as $key => $tab ) {
-							if ( $key === 'author' && ! is_super_admin() ) {
-								continue;
-							}
-
-							$class_tab = '';
-
-							if ( isset( $tab['class'] ) ) {
-								$class_tab = implode( ' ', (array) $tab['class'] );
-							}
-							?>
-							<li class="<?php echo esc_attr( $key ); ?>_options <?php echo esc_attr( $key ); ?>_tab <?php echo esc_attr( $class_tab ); ?>">
-								<a href="<?php echo esc_attr( $tab['target'] ); ?>">
-									<?php if ( isset( $tab['icon'] ) ) : ?>
-										<i class="<?php echo esc_attr( $tab['icon'] ); ?>"></i>
-									<?php endif; ?>
-									<span><?php echo esc_html( $tab['label'] ); ?></span>
-								</a>
-							</li>
-						<?php } ?>
-					</ul>
-					<div class="wphb-meta-box__room-tab__content">
-							<?php foreach ( $this->metabox( $post_id ) as $key => $tab_content ) { ?>
-								<?php
-								if ( $key === 'author' && ! is_super_admin() ) {
-									continue;
-								}
-								?>
-								<?php if ( isset( $tab_content['content'] ) ) { ?>
-								<div id="<?php echo esc_attr( $tab_content['target'] ); ?>" 
-									class="wphb-meta-box-room-panels <?php echo isset( $tab_content['wrapper_class'] ) ? $tab_content['wrapper_class'] : ''; ?>">
-									<?php
-									foreach ( $tab_content['content'] as $meta_key => $field ) {
-
-										if ( is_object( $field ) ) {
-											echo $field->render( $post );
-											continue;
-										}
-
-										$wrapper_class = isset( $field['wrapper_class'] ) ? $field['wrapper_class'] : '';
-
-										echo '<div class="form-field ' . $field['name'] . ' ' . $wrapper_class . '">';
-										if ( isset( $field['label'] ) && $field['label'] != '' ) {
-											echo '<label class="hb-form-field-label">' . $field['label'] . '</label>';
-										}
-										if ( $this->has_post_meta( $post->ID, $field['name'] ) ) {
-											$field['std'] = get_post_meta( $post->ID, $this->meta_key_prefix . $field['name'], true );
-										}
-											$field['name'] = $this->meta_key_prefix . $field['name'];
-										if ( empty( $field['id'] ) ) {
-											$field['id'] = sanitize_title( $field['name'] );
-										}
-											echo '<div class="hb-form-field-input">';
-												$tmpl = WP_Hotel_Booking::instance()->locate( "includes/admin/metaboxes/views/fields/{$field['type']}.php" );
-												require $tmpl;
-										if ( ! empty( $field['desc'] ) ) {
-											printf( '<p class="description">%s</p>', $field['desc'] );
-										}
-										if ( ! empty( $field['edit_option'] ) ) {
-											printf( '<a href="%s" class="edit_meta" target="_blank">' . $field['edit_option']['text'] ?? 'Edit' . '</a>', add_query_arg( $field['edit_option'], admin_url( $field['edit_option']['admin_url'] ) ) );
-										}
-										echo '</div>';
-										echo '</div>';
-									}
-									?>
-								</div>
-									<?php
-								}
-							}
-							?>
-					</div>
-				</div>
-			</div>
-			<?php
+			$data = array(
+				'room_metabox' => $this,
+				'post'         => $post,
+			);
+			//get template
+			WP_Hotel_Booking::instance()->_include( 'includes/admin/views/admin-metabox-rooms.php', true, $data );
 		}
 
 		public function save( $post_id ) {

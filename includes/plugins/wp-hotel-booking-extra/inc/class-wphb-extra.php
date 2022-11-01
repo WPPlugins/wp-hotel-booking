@@ -80,8 +80,8 @@ if ( ! class_exists( 'HB_Extra_Field' ) ) {
 						'edit_option' => array(
 							'post_type' => 'hb_extra_room',
 							'admin_url' => 'edit.php',
-							'text'      => __( '+ Add new.', 'wp-hotel-booking' ),
 						),
+						'text_edit'   => __( '+ Add new.', 'wp-hotel-booking' ),
 						'desc'        => __( 'Additional options for the room.', 'wp-hotel-booking' ),
 					),
 				)
