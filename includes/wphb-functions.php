@@ -1779,6 +1779,8 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 		);
 
 		if ( $search = $wpdb->get_results( $query ) ) {
+			$allow_checkout_date_blocked = get_option( 'tp_hotel_booking_allow_checkout_date_blocked' );
+			
 			foreach ( $search as $k => $p ) {
 				$blocked_id = get_post_meta( $p->ID, 'hb_blocked_id', true );
 				if ( ! empty( $blocked_id ) ) {
@@ -1793,8 +1795,10 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 						}
 					}
 					if ( $flag ) {
-						unset( $search[$k] );
-						continue;
+						if( ! $allow_checkout_date_blocked ) {
+							unset( $search[$k] );
+							continue;
+						}
 					}
 				}
 
@@ -2701,6 +2705,7 @@ if ( ! function_exists( 'wp_hote_booking_blocked_days' ) ) {
 					add_post_meta( $post_id, 'hb_blocked_id', $block_id );
 				}
 			}
+			$block_time = get_post_meta($block_id, 'hb_blocked_time', false);
 			foreach ( $room_booked as $date => $count ) {
 				if ( $count <= 0 ) {
 					$data             = new stdClass();
@@ -2709,6 +2714,9 @@ if ( ! function_exists( 'wp_hote_booking_blocked_days' ) ) {
 					$data->selected   = $date;
 					$data->post_title = get_the_title( $post_id );
 					$results[]        = $data;
+					if( ! in_array( $date, $block_time ) ) {
+						add_post_meta( $block_id, 'hb_blocked_time', $date );
+					}
 				}
 			}
 		}

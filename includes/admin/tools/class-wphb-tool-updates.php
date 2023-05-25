@@ -41,22 +41,22 @@ if ( ! class_exists( 'WPHB_Updates' ) ) {
 		 * Output.
 		 */
 		public function output() {
-			$flag = version_compare( get_option( 'hotel_booking_version' ), WPHB_VERSION, '<' );
+			$flag = get_option( 'hotel_booking_update_meta_field_rooms', 0 );
 			?>
 			<table id="wphb-update-db" class="widefat" cellspacing="0">
 				<thead>
 				<tr>
 					<th colspan="3">
-						<h4><?php echo __( 'Info Update', 'wp-hotel-booking' ); ?></h4>
+						<h4><?php echo __( 'Info Update 2.0.0', 'wp-hotel-booking' ); ?></h4>
 					</th>
 				</tr>
 				</thead>
 				<tbody>
-				<?php if ( $flag ) { ?>
+				<?php if ( empty( $flag ) ) { ?>
 					<tr>
 						<td>
 							<p>
-							<?php _e( 'Template version', 'wp-hotel-booking' ); ?>
+							<?php _e( '- Update field single rooms.', 'wp-hotel-booking' ); ?>
 							</p>
 						</td>
 					</tr>

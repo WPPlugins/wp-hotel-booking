@@ -4,10 +4,12 @@
  * Plugin URI: http://thimpress.com/
  * Description: Full of professional features for a booking room system
  * Author: ThimPress
- * Version: 2.0.3
+ * Version: 2.0.4
  * Author URI: http://thimpress.com
  * Text Domain: wp-hotel-booking
  * Domain Path: /languages/
+ * Requires PHP: 7.0
+ * Tested up to: 6.2.2
  *
  * @package wp-hotel-booking
  */
@@ -74,10 +76,6 @@ class WP_Hotel_Booking {
 		}
 
 		$this->includes();
-
-		if ( ! WPHB_Install::tables_install_done() ) {
-			return;
-		}
 
 		add_action( 'plugins_loaded', array( $this, 'plugins_loaded' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
@@ -201,10 +199,6 @@ class WP_Hotel_Booking {
 	public function includes() {
 
 		$this->include_files_global();
-
-		if ( ! WPHB_Install::tables_install_done() ) {
-			return;
-		}
 
 		if ( is_admin() ) {
 			$this->admin_includes();
