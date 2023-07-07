@@ -75,6 +75,14 @@ Yes.
 
 == Changelog ==
 
+= 2.0.5 (2023-07-07) =
+~ Fixed: addition information display HTML.
+~ Fixed: error search Room.
+~ Remove: library jquery mobile.
+~ Change: label "Facilities" to "Extra Options".
+~ Added: feature config info Facilities.
+~ Added: shortcode [hotel_booking_filter]
+
 = 2.0.4 (2023-02-15) =
 ~ Fixed: error date checkin is available, but checkout right after (unavailable), can't book.
 

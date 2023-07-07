@@ -53,7 +53,7 @@ if ( ! function_exists( 'hb_get_max_capacity_of_rooms' ) ) {
 
 		$args      = array(
 			'post_type'      => 'hb_room',
-			'posts_per_page' => -1,
+			'posts_per_page' => - 1,
 		);
 		$the_query = new WP_Query( $args );
 
@@ -64,7 +64,7 @@ if ( ! function_exists( 'hb_get_max_capacity_of_rooms' ) ) {
 				if ( intval( $adult ) > $max ) {
 					$max = $adult;
 				}
-		endwhile;
+			endwhile;
 		endif;
 		wp_reset_postdata();
 
@@ -116,7 +116,7 @@ if ( ! function_exists( 'hb_get_min_capacity_of_rooms' ) ) {
 
 		$args      = array(
 			'post_type'      => 'hb_room',
-			'posts_per_page' => -1,
+			'posts_per_page' => - 1,
 		);
 		$the_query = new WP_Query( $args );
 
@@ -127,7 +127,7 @@ if ( ! function_exists( 'hb_get_min_capacity_of_rooms' ) ) {
 				if ( intval( $adult ) < $min ) {
 					$min = $adult;
 				}
-		endwhile;
+			endwhile;
 		endif;
 		wp_reset_postdata();
 
@@ -140,8 +140,6 @@ if ( ! function_exists( 'hb_get_min_capacity_of_rooms' ) ) {
 		return apply_filters( 'get_min_capacity_of_rooms', $min );
 	}
 }
-
-
 
 
 // if ( ! function_exists( 'hb_get_capacity_of_rooms' ) ) {
@@ -186,7 +184,7 @@ if ( ! function_exists( 'hb_get_capacity_of_rooms' ) ) {
 		$max_adult = $hb_settings->get( 'max_adults_all_room' );
 		$return    = array();
 		if ( $max_adult ) {
-			for ( $i = 1; $i <= $max_adult; $i++ ) {
+			for ( $i = 1; $i <= $max_adult; $i ++ ) {
 				$return[ $i ] = array(
 					'value' => $i,
 					'text'  => $i,
@@ -484,7 +482,7 @@ if ( ! function_exists( 'hb_dropdown_child_per_room' ) ) {
 		);
 		$max_child = hb_get_max_child_of_rooms();
 		$output    = '<select name="' . $args['name'] . '">';
-		$output   .= '<option value="0">' . __( 'Select', 'wp-hotel-booking' ) . '</option>';
+		$output    .= '<option value="0">' . __( 'Select', 'wp-hotel-booking' ) . '</option>';
 		if ( $max_child > 0 ) {
 			for ( $i = 1; $i <= $max_child; $i ++ ) {
 				$output .= sprintf( '<option value="%1$d"%2$s>%1$d</option>', $i, $args['selected'] == $i ? ' selected="selected"' : '' );
@@ -1018,7 +1016,7 @@ if ( ! function_exists( 'hb_date_time_format_js' ) ) {
 			case 'F j, Y':
 				$return = 'MM dd, yy';
 				break;
-				
+
 			case 'j F Y':
 				$return = 'dd MM yy';
 				break;
@@ -1435,6 +1433,7 @@ if ( ! function_exists( 'hb_get_currency_symbols' ) ) {
 				'ZMW' => 'ZK',
 			)
 		);
+
 		return $symbols;
 	}
 }
@@ -1486,12 +1485,12 @@ if ( ! function_exists( 'hb_format_price' ) ) {
 		}
 
 		$price_format = $before
-			. number_format(
-				$price,
-				$price_number_of_decimal,
-				$price_decimals_separator,
-				$price_thousands_separator
-			) . $after;
+		                . number_format(
+			                $price,
+			                $price_number_of_decimal,
+			                $price_decimals_separator,
+			                $price_thousands_separator
+		                ) . $after;
 
 		return apply_filters( 'hb_price_format', $price_format, $price, $with_currency );
 	}
@@ -1743,29 +1742,119 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 			'hb-pending'
 		);
 
-		$query = $wpdb->prepare(
+		$sql = $wpdb->prepare(
 			"
 			SELECT rooms.*, ( number.meta_value - {$not} ) AS available_rooms FROM $wpdb->posts AS rooms
                                 LEFT JOIN {$wpdb->postmeta} AS number ON rooms.ID = number.post_id AND number.meta_key = %s
 				LEFT JOIN {$wpdb->postmeta} AS pm2 ON pm2.post_id = rooms.ID AND pm2.meta_key = %s
-				LEFT JOIN {$wpdb->postmeta} AS pm3 ON pm3.post_id = rooms.ID AND pm3.meta_key = %s
-			WHERE
-				rooms.post_type = %s
-				AND rooms.post_status = %s
-				AND pm2.meta_value >= %d
-				AND pm3.meta_value >= %d
-			GROUP BY rooms.post_name
-			HAVING available_rooms > 0
-			ORDER BY rooms.post_title ASC
-		",
+				LEFT JOIN {$wpdb->postmeta} AS pm3 ON pm3.post_id = rooms.ID AND pm3.meta_key = %s",
 			'_hb_num_of_rooms',
 			'_hb_max_child_per_room',
 			'_hb_room_capacity_adult',
+		);
+
+		$where = $wpdb->prepare(
+			" WHERE
+				rooms.post_type = %s
+				AND rooms.post_status = %s
+				AND pm2.meta_value >= %d
+				AND pm3.meta_value >= %d",
 			'hb_room',
 			'publish',
 			$max_child,
 			$adults
 		);
+
+		$group_by = " GROUP BY rooms.post_name HAVING available_rooms > 0";
+		$order_by = " ORDER BY rooms.post_title ASC";
+
+		if ( isset( $args['min_price'] ) && $args['max_price'] && $args['min_price'] !== '' && $args['max_price'] !== '' ) {
+			$sql .= $wpdb->prepare(
+				" LEFT JOIN {$wpdb->postmeta} AS pm4 ON pm4.post_id = rooms.ID AND pm4.meta_key = %s",
+				'hb_price'
+			);
+
+			$where .= $wpdb->prepare(
+				" AND pm4.meta_value BETWEEN %d AND %d",
+				$args['min_price'],
+				$args['max_price']
+			);
+		}
+
+		if ( isset( $args['rating'] ) && $args['rating'] !== '' ) {
+			$rating = explode( ',', $args['rating'] );
+
+
+			$sql .= $wpdb->prepare(
+				" LEFT JOIN {$wpdb->postmeta} AS pm5 ON pm5.post_id = rooms.ID AND pm5.meta_key = %s",
+				'hb_average_rating'
+			);
+
+			$unrated_index = array_search( 'unrated', $rating );
+
+			if ( $unrated_index !== false ) {
+				$rating[ $unrated_index ] = 0;
+			}
+
+			$rating_count = count( $rating );
+			if ( ! empty( $rating_count ) ) {
+				if ( $rating_count === 1 ) {
+					$where .= $wpdb->prepare(
+						" AND pm5.meta_value >= %d AND pm5.meta_value < %d",
+						$rating[0],
+						$rating[0] + 1
+					);
+				} else {
+					for ( $i = 0; $i < $rating_count; $i ++ ) {
+						if ( $i === 0 ) {
+							$where .= $wpdb->prepare(
+								" AND ((pm5.meta_value >= %d AND pm5.meta_value < %d)",
+								$rating[0],
+								$rating[0] + 1
+							);
+
+
+						} elseif ( ( $i + 1 ) === $rating_count ) {
+							$where .= $wpdb->prepare(
+								" OR (pm5.meta_value >= %d AND pm5.meta_value < %d))",
+								$rating[ $i ],
+								$rating[ $i ] + 1
+							);
+						} else {
+							$where .= $wpdb->prepare(
+								" OR (pm5.meta_value >= %d AND pm5.meta_value < %d)",
+								$rating[ $i ],
+								$rating[ $i ] + 1
+							);
+						}
+					}
+				}
+			}
+		}
+
+		if ( isset( $args['room_type'] ) && $args['room_type'] !== '' ) {
+			$roomType = explode( ',', $args['room_type'] );
+			$roomType = '"' . implode( '","', $roomType ) . '"';
+			$sql      .= $wpdb->prepare(
+				" LEFT JOIN 
+                            $wpdb->term_relationships ON rooms.ID = $wpdb->term_relationships.object_id"
+			);
+
+			$where .= $wpdb->prepare(
+				" AND $wpdb->term_relationships.term_taxonomy_id  IN ($roomType)"
+			);
+		}
+
+
+		if ( $args['sort_by'] === 'date-desc' ) {
+			$order_by = " ORDER BY rooms.post_date DESC";
+		} elseif ( $args['sort_by'] === 'date-asc' ) {
+			$order_by = " ORDER BY rooms.post_date ASC";
+		} elseif ( $args['sort_by'] === 'title-desc' ) {
+			$order_by = " ORDER BY rooms.post_title DESC";
+		}
+
+		$query = $sql . $where . $group_by . $order_by;
 
 		$query = apply_filters(
 			'hb_search_query',
@@ -1780,29 +1869,29 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 
 		if ( $search = $wpdb->get_results( $query ) ) {
 			$allow_checkout_date_blocked = get_option( 'tp_hotel_booking_allow_checkout_date_blocked' );
-			
+
 			foreach ( $search as $k => $p ) {
 				$blocked_id = get_post_meta( $p->ID, 'hb_blocked_id', true );
 				if ( ! empty( $blocked_id ) ) {
-					$flag = false;
+					$flag         = false;
 					$date_blocked = get_post_meta( $blocked_id, 'hb_blocked_time', false );
 					if ( ! empty( $date_blocked ) ) {
 						foreach ( $date_blocked as $date ) {
-							if ( $date >= $check_in_date_to_time && $date <= $check_out_date_to_time ){
+							if ( $date >= $check_in_date_to_time && $date <= $check_out_date_to_time ) {
 								$flag = true;
 								break;
 							}
 						}
 					}
 					if ( $flag ) {
-						if( ! $allow_checkout_date_blocked ) {
-							unset( $search[$k] );
+						if ( ! $allow_checkout_date_blocked ) {
+							unset( $search[ $k ] );
 							continue;
 						}
 					}
 				}
 
-				$room = WPHB_Room::instance(
+				$room                        = WPHB_Room::instance(
 					$p,
 					array(
 						'check_in_date'  => date( 'm/d/Y', $check_in_date_to_time ),
@@ -2007,7 +2096,8 @@ if ( ! function_exists( 'hb_get_bookings' ) ) {
 if ( ! function_exists( 'hb_maybe_modify_page_content' ) ) {
 	function hb_maybe_modify_page_content( $content ) {
 		global $post;
-		if ( is_page() && ( $post->ID == hb_get_page_id( 'search' ) || has_shortcode( $content, 'hotel_booking' ) ) ) {
+		if ( is_page() && ( $post->ID == hb_get_page_id( 'search' ) ||
+		                    ( has_shortcode( $content, 'hotel_booking' ) && has_shortcode( $content, 'hotel_booking_filter' ) ) ) ) {
 
 			// params search result
 			$page       = hb_get_request( 'hotel-booking' );
@@ -2017,6 +2107,7 @@ if ( ! function_exists( 'hb_maybe_modify_page_content' ) ) {
 			$max_child  = hb_get_request( 'max_child' );
 
 			$content = '[hotel_booking page="' . $page . '" check_in_date="' . $start_date . '" check_in_date="' . $end_date . '" adults="' . $adults . '" max_child="' . $max_child . '"]';
+			$content .= '[hotel_booking_filter]';
 		}
 
 		return $content;
@@ -2529,6 +2620,7 @@ if ( ! function_exists( 'hb_get_checkout_url' ) ) {
 		if ( $id ) {
 			$url = get_the_permalink( $id );
 		}
+
 		return apply_filters( 'hb_checkout_url', $url );
 	}
 }
@@ -2705,7 +2797,7 @@ if ( ! function_exists( 'wp_hote_booking_blocked_days' ) ) {
 					add_post_meta( $post_id, 'hb_blocked_id', $block_id );
 				}
 			}
-			$block_time = get_post_meta($block_id, 'hb_blocked_time', false);
+			$block_time = get_post_meta( $block_id, 'hb_blocked_time', false );
 			foreach ( $room_booked as $date => $count ) {
 				if ( $count <= 0 ) {
 					$data             = new stdClass();
@@ -2714,13 +2806,13 @@ if ( ! function_exists( 'wp_hote_booking_blocked_days' ) ) {
 					$data->selected   = $date;
 					$data->post_title = get_the_title( $post_id );
 					$results[]        = $data;
-					if( ! in_array( $date, $block_time ) ) {
+					if ( ! in_array( $date, $block_time ) ) {
 						add_post_meta( $block_id, 'hb_blocked_time', $date );
 					}
 				}
 			}
 		}
-		
+
 		// end compare
 
 		if ( is_array( $results ) && count( $results ) > 0 ) {
@@ -2746,7 +2838,7 @@ if ( ! function_exists( 'wp_hote_booking_blocked_days' ) ) {
 if ( ! function_exists( 'hotel_block_convert_current_time' ) ) {
 	/**
 	 * @param null $time
-	 * @param int  $gmt
+	 * @param int $gmt
 	 *
 	 * @return float|int|null
 	 */
@@ -2820,5 +2912,34 @@ if ( ! function_exists( 'tp_hotel_booking_pages_required' ) ) {
 				),
 			)
 		);
+	}
+}
+
+if ( ! function_exists( 'wp_hotel_booking_get_count_rating' ) ) {
+	function wp_hotel_booking_get_count_rating( $rating = 1 ) {
+		global $wpdb;
+
+		$post_tbl      = $wpdb->posts;
+		$post_meta_tbl = $wpdb->postmeta;
+
+		if ( $rating === 'unrated' ) {
+			$rating = 0;
+		}
+
+		$count = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT($post_tbl.ID) FROM $post_tbl INNER JOIN $post_meta_tbl ON  
+    					$post_tbl.ID = $post_meta_tbl.post_id WHERE $post_tbl.post_type = %s AND 
+                       $post_tbl.post_status = %s AND $post_meta_tbl.meta_key = %s AND 
+                       $post_meta_tbl.meta_value >= %d AND $post_meta_tbl.meta_value < %d",
+				'hb_room',
+				'publish',
+				'hb_average_rating',
+				$rating,
+				$rating + 1
+			)
+		);
+
+		return empty( $count ) ? 0 : $count;
 	}
 }

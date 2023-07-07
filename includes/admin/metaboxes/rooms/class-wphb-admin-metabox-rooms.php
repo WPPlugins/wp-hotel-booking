@@ -9,7 +9,10 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 		private static $instance = null;
 
 		public function add_meta_box() {
-			add_meta_box( 'room_settings', esc_html__( 'Room Settings', 'wp-hotel-booking' ), array( $this, 'render' ), $this->post_type, 'normal', 'high' );
+			add_meta_box( 'room_settings', esc_html__( 'Room Settings', 'wp-hotel-booking' ), array(
+				$this,
+				'render'
+			), $this->post_type, 'normal', 'high' );
 		}
 
 		/**
@@ -73,6 +76,13 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 						'priority' => 70,
 						'content'  => $this->wphb_faq( $post_id ),
 					),
+					'room_facilities'     => array(
+						'label'    => esc_html__( 'Facilities', 'wp-hotel-booking' ),
+						'target'   => 'room_facilities',
+						'icon'     => 'dashicons-admin-generic',
+						'priority' => 80,
+						'content'  => $this->wphb_facilities( $post_id ),
+					),
 				)
 			);
 		}
@@ -82,6 +92,17 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 				'wpbh_meta_box_room_faq_fields',
 				array(
 					'_wphb_room_faq' => new WPHB_Admin_Metabox_Room_FAQ(),
+				)
+			);
+
+			return $tab_faq;
+		}
+
+		public function wphb_facilities( $post_id ) {
+			$tab_faq = apply_filters(
+				'wpbh_meta_box_room_facilities_fields',
+				array(
+					'_wphb_room_facilities' => new WPHB_Admin_Metabox_Room_Facilities()
 				)
 			);
 
@@ -114,6 +135,7 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 
 			return $tab_rule;
 		}
+
 		/**
 		 * It returns an array of objects.
 		 *
@@ -226,7 +248,7 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 							'editor_height' => 5,
 							'editor_class'  => 'wphb_width_editor',
 						),
-						'condition_html' => true,
+						'condition_html'  => true,
 					),
 					'room_preview'              => array(
 						'name'  => 'room_preview',
@@ -245,6 +267,21 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 						),
 						'wrapper_class'   => $class_prview,
 					),
+					'room_beds'                 => array(
+						'name'  => 'room_beds',
+						'label' => __( 'Beds', 'wp-hotel-booking' ),
+						'type'  => 'number',
+						'std'   => '1',
+						'desc'  => __( 'The number of beds', 'wp-hotel-booking' ),
+						'min'   => 0,
+						'step'  => 1
+					),
+					'room_area'                 => array(
+						'name'  => 'room_area',
+						'label' => __( 'Area', 'wp-hotel-booking' ),
+						'type'  => 'text',
+						'desc'  => ''
+					)
 				),
 				$post_id
 			);
@@ -344,7 +381,7 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 							if ( $keyPost == '_hb_wphb_rule_room' ) {
 								$meta_value = sanitize_post_field( '_hb_wphb_rule_room', $_POST[ $keyPost ], $post_id );
 							}
-							if( isset( $field['condition_html'] ) ) {
+							if ( isset( $field['condition_html'] ) ) {
 								$meta_value = $_POST[ $keyPost ];
 							}
 
@@ -361,6 +398,7 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 				}
 			}
 		}
+
 		/**
 		 * Get instance
 		 *
@@ -374,5 +412,6 @@ if ( ! class_exists( 'WPHB_Meta_Box_Room' ) ) {
 			return self::$instance;
 		}
 	}
+
 	WPHB_Meta_Box_Room::instance();
 }
