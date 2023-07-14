@@ -5,7 +5,7 @@ Tags: hotel, booking, hotel booking, reservation, reservations
 Requires at least: 5.6
 Requires PHP: 7.0
 Tested up to: 6.2.2
-Stable tag: 2.0.4
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ Yes.
 
 == Changelog ==
 
+= 2.0.6 (2023-07-14) =
+~ Added: button reset filter
+
 = 2.0.5 (2023-07-07) =
 ~ Fixed: addition information display HTML.
 ~ Fixed: error search Room.
@@ -82,6 +85,7 @@ Yes.
 ~ Change: label "Facilities" to "Extra Options".
 ~ Added: feature config info Facilities.
 ~ Added: shortcode [hotel_booking_filter]
+
 
 = 2.0.4 (2023-02-15) =
 ~ Fixed: error date checkin is available, but checkout right after (unavailable), can't book.

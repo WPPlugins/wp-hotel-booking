@@ -2,16 +2,16 @@
 # This file is distributed under the same license as the WP Hotel Booking plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Hotel Booking 2.0.5\n"
+"Project-Id-Version: WP Hotel Booking 2.0.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-hotel-booking\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-07-07T04:29:30+03:00\n"
+"POT-Creation-Date: 2023-07-14T12:45:49+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
+"X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wp-hotel-booking\n"
 
 #. Plugin Name of the plugin
@@ -52,55 +52,55 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:289
+#: includes/admin/class-wphb-admin-settings.php:290
 #: includes/wphb-functions.php:2709
 #: templates/setup/steps/pages.php:35
 msgid "---Select page---"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:291
+#: includes/admin/class-wphb-admin-settings.php:292
 #: includes/wphb-functions.php:2711
 #: templates/setup/steps/pages.php:37
 msgid "[ Add new page ]"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:299
+#: includes/admin/class-wphb-admin-settings.php:300
 #: templates/setup/steps/pages.php:44
 msgctxt "drop down pages"
 msgid "or"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:301
+#: includes/admin/class-wphb-admin-settings.php:302
 #: templates/setup/steps/pages.php:46
 msgid "Create new"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:305
+#: includes/admin/class-wphb-admin-settings.php:306
 #: templates/setup/steps/pages.php:50
 msgid "New page title"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:307
+#: includes/admin/class-wphb-admin-settings.php:308
 #: templates/setup/steps/pages.php:52
 msgid "Ok [Enter]"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:309
+#: includes/admin/class-wphb-admin-settings.php:310
 #: templates/setup/steps/pages.php:54
 msgid "Cancel [ESC]"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:313
+#: includes/admin/class-wphb-admin-settings.php:314
 #: templates/setup/steps/pages.php:58
 msgid "Edit page"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:316
+#: includes/admin/class-wphb-admin-settings.php:317
 #: templates/setup/steps/pages.php:61
 msgid "View page"
 msgstr ""
 
-#: includes/admin/class-wphb-admin-settings.php:369
+#: includes/admin/class-wphb-admin-settings.php:370
 #: includes/admin/metaboxes/views/meta-booking-actions.php:28
 #: includes/admin/metaboxes/views/tabs/meta-room-block-date.php:25
 #: includes/admin/views/pricing-table.php:168
@@ -747,6 +747,34 @@ msgstr ""
 
 #: includes/admin/metaboxes/views/tabs/meta-room-pricing.php:160
 msgid "View All"
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:26
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:39
+msgid "Room Filter Options"
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:40
+msgid "Room filter used in room list ( room archive page, booking search page )."
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:48
+msgid "Min Price"
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:49
+msgid "Minimum price for price field."
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:57
+msgid "Max Price"
+msgstr ""
+
+#: includes/admin/settings/class-wphb-admin-setting-advanced.php:58
+msgid "Maximum price for price field."
 msgstr ""
 
 #: includes/admin/settings/class-wphb-admin-setting-emails.php:26
@@ -4743,8 +4771,12 @@ msgstr ""
 msgid "There is no extra option of this room"
 msgstr ""
 
-#: templates/search/v2/search-filter-v2.php:19
+#: templates/search/v2/search-filter-v2.php:23
 msgid "Filter By"
+msgstr ""
+
+#: templates/search/v2/search-filter-v2.php:28
+msgid "Clear all fields"
 msgstr ""
 
 #: templates/search/v2/search-filter/rating.php:7
