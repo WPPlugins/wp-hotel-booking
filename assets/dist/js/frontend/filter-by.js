@@ -38,7 +38,6 @@ const hbPriceSlider = () => {
       }
       // direction: 'lt',
     });
-
     priceSliderNode.noUiSlider.on('update', function (values, handle, unencoded) {
       minPriceNode.value = parseInt(values[0]);
       maxPriceNode.value = parseInt(values[1]);

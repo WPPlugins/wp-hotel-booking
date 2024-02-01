@@ -32,8 +32,7 @@ const searchRoomsPages = () => {
   }
   requestSearchRoom(forms, filterRooms);
 };
-const requestSearchRoom = function (forms, args) {
-  let btn = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+const requestSearchRoom = (forms, args, btn = false) => {
   const skeleton = document.querySelector('.wp-hotel-booking-search-rooms .hotel-booking-search ul.wphb-skeleton-animation');
   const wrapperResult = document.querySelector('.wp-hotel-booking-search-rooms .hotel-booking-search .detail__booking-rooms');
   const showNumber = document.querySelector('.wp-hotel-booking-search-rooms .sort-by-wrapper .show-number');
@@ -214,10 +213,7 @@ const bookingRoomsPages = formsCheck => {
   if (formBooking.length == 0) return;
   const checkinDate = formsCheck.querySelector('input[name="check_in_date"]')?.value;
   const checkoutDate = formsCheck.querySelector('input[name="check_out_date"]')?.value;
-  const submit = async function (form) {
-    let btn = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
-    let numRoom = arguments.length > 2 ? arguments[2] : undefined;
-    let roomID = arguments.length > 3 ? arguments[3] : undefined;
+  const submit = async (form, btn = false, numRoom, roomID) => {
     const extraData = [];
     const hotelOption = form.querySelectorAll('input.hb_optional_quantity_selected');
     hotelOption && hotelOption.forEach(ele => {
@@ -470,7 +466,6 @@ const priceSlider = () => {
       }
       // direction: 'lt',
     });
-
     priceSliderNode.noUiSlider.on('update', function (values, handle, unencoded) {
       minPriceNode.value = parseInt(values[0]);
       maxPriceNode.value = parseInt(values[1]);

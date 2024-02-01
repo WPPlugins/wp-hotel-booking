@@ -347,7 +347,6 @@ var __webpack_exports__ = {};
       this.remove_cart();
       // this.add_extra_to_cart();
     },
-
     hb_add_to_cart_callback: function (data, callback) {
       var mini_cart = $('.hotel_booking_mini_cart');
       var length = mini_cart.length;
@@ -473,7 +472,6 @@ var __webpack_exports__ = {};
             button.html('<span class="lds-ring"><span></span><span></span><span></span><span></span></span>' + button.html());
             //button.addClass('hb_loading');
           },
-
           success: function (result) {
             var rs = parseJSON(result);
             if (typeof rs.status !== 'undefined') {
