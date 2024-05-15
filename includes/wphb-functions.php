@@ -1453,14 +1453,12 @@ if ( ! function_exists( 'hb_format_price' ) ) {
 	function hb_format_price( $price, $with_currency = true ) {
 		$settings                  = WPHB_Settings::instance();
 		$position                  = $settings->get( 'price_currency_position' );
-		$price_thousands_separator = $settings->get( 'price_thousands_separator' );
-		$price_decimals_separator  = $settings->get( 'price_decimals_separator' );
-		$price_number_of_decimal   = $settings->get( 'price_number_of_decimal' );
-		if ( ! is_numeric( $price ) ) {
-			$price = 0;
-		}
+		$price_thousands_separator = $settings->get( 'price_thousands_separator', ',' );
+		$price_decimals_separator  = $settings->get( 'price_decimals_separator', '.' );
+		$price_number_of_decimal   = (int) $settings->get( 'price_number_of_decimal', 2 );
+		$price = (float) $price;
 
-		$price  = apply_filters( 'hotel_booking_price_switcher', $price );
+		//$price  = apply_filters( 'hotel_booking_price_switcher', $price );
 		$before = $after = '';
 		if ( $with_currency ) {
 			if ( gettype( $with_currency ) != 'string' ) {
@@ -1750,7 +1748,7 @@ if ( ! function_exists( 'hb_search_rooms' ) ) {
 				LEFT JOIN {$wpdb->postmeta} AS pm3 ON pm3.post_id = rooms.ID AND pm3.meta_key = %s",
 			'_hb_num_of_rooms',
 			'_hb_max_child_per_room',
-			'_hb_room_capacity_adult',
+			'_hb_room_capacity_adult'
 		);
 
 		$where = $wpdb->prepare(
