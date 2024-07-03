@@ -68,12 +68,14 @@ if ( ! class_exists( 'WPHB_Post_Types' ) ) {
 			add_filter( 'manage_edit-hb_booking_sortable_columns', array( $this, 'sortable_columns' ) );
 		}
 
+
 		public function filter_sort_rooms( $query ) {
 			if ( ! is_post_type_archive( 'hb_room' ) && ! is_room_taxonomy() ) {
 				return;
 			}
 
-			if ( ! isset( $query->query_vars['post_type'] ) || $query->query_vars['post_type'] !== 'hb_room' || ! $query->is_post_type_archive ) {
+			if ( ( ! isset( $query->query_vars['post_type'] ) || $query->query_vars['post_type'] !== 'hb_room' )
+			     && ! $query->is_tax ) {
 				return;
 			}
 
@@ -99,10 +101,10 @@ if ( ! class_exists( 'WPHB_Post_Types' ) ) {
 			$tax_query  = array();
 
 			//Price
-			$min_price = hb_get_request( 'min_price' );
-			$max_price = hb_get_request( 'max_price' );
+			$min_price = $_GET['min_price'] ?? null;
+			$max_price = $_GET['max_price'] ?? null;
 
-			if ( $min_price && $max_price ) {
+			if ( $min_price !== null && $max_price !== null ) {
 				$meta_query[] = array(
 					'key'     => 'hb_price',
 					'value'   => array( $min_price, $max_price ),
@@ -144,7 +146,7 @@ if ( ! class_exists( 'WPHB_Post_Types' ) ) {
 
 						$rating_query ['relation'] = 'AND';
 					} else {
-						for ( $i = 0; $i < $rating_count; $i++ ) {
+						for ( $i = 0; $i < $rating_count; $i ++ ) {
 							$rating_query[ $i ][] = array(
 								'key'     => 'hb_average_rating',
 								'value'   => $rating[ $i ],

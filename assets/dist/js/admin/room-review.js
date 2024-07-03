@@ -4208,8 +4208,6 @@ Sortable.mount(Remove, Revert);
 /******/ 	
 /************************************************************************/
 var __webpack_exports__ = {};
-// This entry need to be wrapped in an IIFE because it need to be isolated against other modules in the chunk.
-(() => {
 /*!*****************************************************!*\
   !*** ./assets/js/admin/room-review/room-review.tsx ***!
   \*****************************************************/
@@ -4222,8 +4220,6 @@ addEventListener("DOMContentLoaded", event => {
   (0,_images__WEBPACK_IMPORTED_MODULE_0__["default"])();
   (0,_advanced_review__WEBPACK_IMPORTED_MODULE_1__["default"])();
 });
-})();
-
 /******/ })()
 ;
 //# sourceMappingURL=room-review.js.map

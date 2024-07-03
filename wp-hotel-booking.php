@@ -4,7 +4,7 @@
  * Plugin URI: http://thimpress.com/
  * Description: Full of professional features for a booking room system
  * Author: ThimPress
- * Version: 2.1.0
+ * Version: 2.1.1
  * Author URI: http://thimpress.com
  * Text Domain: wp-hotel-booking
  * Domain Path: /languages/
@@ -282,9 +282,12 @@ class WP_Hotel_Booking {
 		//template-hook
 		$this->_include( 'includes/template-hooks/class-wphb-search.php' );
 
-		if ( class_exists( 'Thim_EL_Kit' ) ) {
-			$this->_include( '/includes/elementor/modules/class-init.php' );
-		}
+		// Load Widgets support Elementor
+		add_action( 'plugins_loaded', function () {
+			if ( class_exists( 'Thim_EL_Kit' ) ) {
+				$this->_include( '/includes/elementor/modules/class-init.php' );
+			}
+		} );
 	}
 
 

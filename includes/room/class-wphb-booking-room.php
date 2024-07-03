@@ -173,8 +173,8 @@ if ( ! class_exists( 'WP_Hotel_Booking_Room_Extension' ) ) {
 		 * @return mixed
 		 */
 		public function add_to_cart_redirect( $param, $room ) {
-			if ( isset( $param['status'] ) && $param['status'] === 'success' && isset( $_POST['is_single'] ) && $_POST['is_single'] ) {
-				$param['redirect'] = add_query_arg( 'no-cache', uniqid(), hb_get_cart_url() );
+			if ( isset( $param['status'] ) && $param['status'] === 'success' ) {
+				$param['redirect'] = hb_get_cart_url();
 			}
 
 			return $param;

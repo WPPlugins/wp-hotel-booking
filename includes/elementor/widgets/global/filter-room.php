@@ -200,6 +200,7 @@ class Thim_Ekit_Widget_Filter_Room extends Thim_Ekit_Widget_Filter_Room_Selected
 		$this->register_section_style_item();
 		$this->register_section_style_clear();
 		$this->register_section_style_price();
+		$this->register_section_style_filter_button();
 		$this->register_section_style_form_popup();
 		$this->register_section_style_button_popup();
 		$this->register_section_style_selected_number();
@@ -742,25 +743,39 @@ class Thim_Ekit_Widget_Filter_Room extends Thim_Ekit_Widget_Filter_Room_Selected
 			]
 		);
 
-		$this->add_control(
-			'button_apply',
+		$this->end_controls_section();
+	}
+
+	protected function register_section_style_filter_button(){
+		$this->start_controls_section(
+			'style_field_filter_button',
 			[
-				'label'     => esc_html__( 'Button Apply', 'wp-hotel-booking' ),
-				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before',
+				'label' => esc_html__( 'Filter Button', 'wp-hotel-booking' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
-		$this->register_button_style( 'btn_apply', '#hotel-booking-search-filter .search-filter-form-el button.apply' );
+		$this->add_responsive_control(
+			'filter_button_width',
+			[
+				'label'     => esc_html__( 'Width', 'wp-hotel-booking' ),
+				'type'      => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} #hotel-booking-search-filter .search-filter-form .hb-room-filter-btn' => 'width: {{SIZE}}{{UNIT}};']
+			]
+		);
+
+		$this->register_button_style( 'button_filter', '#hotel-booking-search-filter .search-filter-form .hb-room-filter-btn' );
 
 		$this->add_responsive_control(
-			'button_apply_margin',
+			'filter_button_margin',
 			[
 				'label'      => esc_html__( 'Margin', 'wp-hotel-booking' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} #hotel-booking-search-filter .search-filter-form-el button.apply' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} #hotel-booking-search-filter .search-filter-form .hb-room-filter-btn' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -799,7 +814,7 @@ class Thim_Ekit_Widget_Filter_Room extends Thim_Ekit_Widget_Filter_Room_Selected
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .search-filter-form-el.hb-filter-popup, {{WRAPPER}} .search-filter-form-el.hb-filter-popup-mobile' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .search-filter-form-el.hb-filter-popup .wrapper-search-fields, {{WRAPPER}} .search-filter-form-el.hb-filter-popup-mobile .wrapper-search-fields' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -912,11 +927,12 @@ class Thim_Ekit_Widget_Filter_Room extends Thim_Ekit_Widget_Filter_Room_Selected
 				}
 			?>
             <form class="search-filter-form search-filter-form-el <?php echo esc_attr($extraClass) ?>" action="">
-                <?php 
+				<div class="wrapper-search-fields">
+				<?php 
 				if ( $settings['selected_list'] == 'yes' ) {
 					self::render_selected($settings);
 				}
-                foreach ( $settings['data'] as $data ) {
+				foreach ( $settings['data'] as $data ) {
 					$classes = $icon_toggle = '';
 
 					if ( isset($data['show_count']) && $data['show_count'] != 'yes') {
@@ -964,13 +980,16 @@ class Thim_Ekit_Widget_Filter_Room extends Thim_Ekit_Widget_Filter_Room_Selected
 							if ( $icon_toggle != '' ){
 								echo $icon_toggle;
 							}
-                    		hb_get_template( 'search/v2/search-filter/' . $data['meta_field'] . '.php', compact( 'data' ) );
+							hb_get_template( 'search/v2/search-filter/' . $data['meta_field'] . '.php', compact( 'data' ) );
 						?> 
 							</div> 
 						<?php
 					}
-                }
-                ?>
+				}
+				?>
+				<button type="button"
+                        class="hb-room-filter-btn"><?php esc_html_e( 'Filter', 'wp-hotel-booking' ); ?></button>
+				</div>
             </form>
 			<div class="filter-bg"></div>
             </div>
@@ -1009,8 +1028,8 @@ class Thim_Ekit_Widget_Filter_Room extends Thim_Ekit_Widget_Filter_Room_Selected
 			$rating =  count(explode(',', $_GET['rating']));
 		}
 		if (!empty($_GET['min_price']) || !empty($_GET['max_price'])) {
-			$price =  count(explode(',', $_GET['min-price']));
-			$price =  count(explode(',', $_GET['max-price']));
+			$price =  count(explode(',', $_GET['min_price']));
+			$price =  count(explode(',', $_GET['max_price']));
 		}
 
 		$total = $types + $rating + $price;
