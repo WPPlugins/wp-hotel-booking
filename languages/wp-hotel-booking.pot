@@ -2,16 +2,16 @@
 # This file is distributed under the same license as the WP Hotel Booking plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Hotel Booking 2.1.1\n"
+"Project-Id-Version: WP Hotel Booking 2.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-hotel-booking\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-07-03T09:05:56+00:00\n"
+"POT-Creation-Date: 2024-07-18T10:10:32+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
+"X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wp-hotel-booking\n"
 
 #. Plugin Name of the plugin
@@ -690,28 +690,28 @@ msgstr ""
 msgid "Room facilities"
 msgstr ""
 
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:34
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:60
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:118
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:182
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:40
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:72
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:132
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:197
 #: includes/elementor/widgets/global/search-room.php:134
 #: includes/elementor/widgets/global/search-room.php:321
 msgid "Label"
 msgstr ""
 
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:40
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:124
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:47
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:138
 msgid "Attribute"
 msgstr ""
 
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:74
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:190
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:88
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:205
 msgid "Image"
 msgstr ""
 
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:88
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:99
-#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:160
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:102
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:113
+#: includes/admin/metaboxes/views/tabs/meta-room-facilities.php:175
 #: includes/admin/metaboxes/views/tabs/meta-room-faq.php:46
 msgid "+ Add more"
 msgstr ""
