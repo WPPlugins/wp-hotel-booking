@@ -365,6 +365,20 @@ class WPHB_Ajax {
 				throw new Exception( __( 'Room ID is not exists.', 'wp-hotel-booking' ) );
 			}
 
+			$available_qty = hotel_booking_get_room_available(
+				$room_id,
+				array(
+					'check_in_date'  => $check_in_date,
+					'check_out_date' => $check_out_date,
+				)
+			);
+			if ( is_wp_error( $available_qty ) ) {
+				throw new Exception( $available_qty->get_error_message() );
+			} elseif ( $qty > $available_qty ) {
+				$message = sprintf( __( 'You can only book up to %d rooms' ), $available_qty );
+				throw new Exception( $message );
+			}
+
 			// Add to cart
 			$params = array(
 				'product_id'     => $room_id,
@@ -398,20 +412,7 @@ class WPHB_Ajax {
 						);
 					}
 				}
-
-				$is_enable_custom_process = (int) get_option( 'tp_hotel_booking_custom_process', 0 );
-				if ( $is_enable_custom_process && ! $from_check_dates_room ) {
-					$res->data->redirect = add_query_arg(
-						array(
-							'is_page_room_extra' => 'select-room-extra',
-							'cart_id'            => $cart_item_id,
-							'room_id'            => $room_id,
-						),
-						hb_get_search_room_url()
-					);
-				} else {
-					$res->data->redirect = $pageRedirect;
-				}
+				$res->data->redirect = $pageRedirect;
 
 				$res->status  = 'success';
 				$res->message = sprintf( '<label class="hb_success_message">%1$s</label>', __( 'Added successfully.', 'wp-hotel-booking' ) );

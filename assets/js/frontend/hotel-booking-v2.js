@@ -1,6 +1,8 @@
 /** search api */
+import * as utils from '../utils.js';
 const urlCurrent = document.location.href;
 const urlPageSearch = hotel_settings?.url_page_search;
+const urlPageRooms = hotel_settings?.url_page_rooms;
 let filterRooms = JSON.parse(window.localStorage.getItem('wphb_filter_rooms')) || {};
 let firstLoad = true;
 const hotelBookingSearchNode = document.querySelector('.hotel-booking-search');
@@ -256,6 +258,12 @@ const bookingRoomsPages = (formsCheck) => {
     const checkinDate = formsCheck.querySelector('input[name="check_in_date"]')?.value;
     const checkoutDate = formsCheck.querySelector('input[name="check_out_date"]')?.value;
 
+    const formSearchPage = document.querySelector( '#hb-form-search-page' );
+    let adults = 1, maxChild = 0;
+    if ( formSearchPage ) {
+        adults = formSearchPage.querySelector('select[name="adults_capacity"]') ? formSearchPage.querySelector('select[name="adults_capacity"]').value : 1;
+        maxChild = formSearchPage.querySelector('select[name="max_child"]') ? formSearchPage.querySelector('select[name="max_child"]').value : 0;
+    }
     const submit = async (form, btn = false, numRoom, roomID) => {
         const extraData = [];
         const hotelOption = form.querySelectorAll('input.hb_optional_quantity_selected');
@@ -276,7 +284,7 @@ const bookingRoomsPages = (formsCheck) => {
             const response = await wp.apiFetch({
                 path: 'wphb/v1/rooms/book-rooms',
                 method: 'POST',
-                data: { roomID, checkinDate, checkoutDate, numRoom, extraData },
+                data: { roomID, checkinDate, checkoutDate, numRoom, extraData, adults, maxChild },
             });
 
             const { status, data } = response;
@@ -453,6 +461,7 @@ const checkAvailableRooms = () => {
             const countAdults = form.querySelector('select[name="adults_capacity"]') ? form.querySelector('select[name="adults_capacity"]').value : 0;
             const maxChild = form.querySelector('select[name="max_child"]') ? form.querySelector('select[name="max_child"]').value : 0;
             const paged = form.querySelector('input[name="paged"]') ? form.querySelector('input[name="paged"]').value : 1;
+            const room_qty = form.querySelector('select[name="number-of-rooms"]') ? form.querySelector('select[name="number-of-rooms"]').value : 1;
 
             if (checkinDate === '' || checkoutDate === '') {
                 alert(' Please select check in and check out date and search again! ');
@@ -465,11 +474,12 @@ const checkAvailableRooms = () => {
                 adults: countAdults,
                 max_child: maxChild,
                 paged: paged,
+                room_qty
             }
             window.localStorage.setItem('wphb_filter_rooms', JSON.stringify(data));
             const urlPush = wphbAddQueryArgs(document.location, data);
             const urlString = urlPush.search;
-            window.location.href = urlPageSearch + urlString;
+            window.location.href = urlPageRooms + urlString;
         })
 
     });
@@ -505,42 +515,6 @@ const toggleExtravalue = () => {
         });
     })
 }
-
-const renderPrice = (price) => {
-    const currencySymbol = hotel_settings.currency_symbol || '';
-    const currencyPosition = hotel_settings.currency_position || 'left';
-
-    price = renderPriceNumber(price);
-
-    switch (currencyPosition) {
-        case 'left':
-            price = currencySymbol + price;
-            break;
-        case 'right':
-            price = price + currencySymbol;
-            break;
-        case 'left_with_space':
-            price = currencySymbol + ' ' + price;
-            break;
-        case 'right_with_space':
-            price = price + ' ' + currencySymbol;
-            break;
-        default:
-            break;
-    }
-
-    return price;
-};
-
-const renderPriceNumber = (price) => {
-    const numberDecimals = hotel_settings.number_decimal || 0;
-    const thousandsSeparator = hotel_settings.thousands_separator || '';
-
-    price = (price / 1).toFixed(numberDecimals);
-    price = price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
-
-    return price;
-};
 
 const priceSlider = () => {
     const priceFields = document.querySelectorAll('.hb-price-field');
@@ -591,8 +565,8 @@ const priceSlider = () => {
 
             minPriceNode.value = parseInt(minValue);
             maxPriceNode.value = parseInt(maxValue);
-            priceField.querySelector('.min').innerHTML = renderPrice(minValue);
-            priceField.querySelector('.max').innerHTML = renderPrice(maxValue);
+            priceField.querySelector('.min').innerHTML = utils.wphbRenderPrice(minValue);
+            priceField.querySelector('.max').innerHTML = utils.wphbRenderPrice(maxValue);
         });
 
         const applyBtn = priceField.querySelector('button.apply');
@@ -780,7 +754,7 @@ const hbFilterSelection = () => {
                 const minPrice = parseInt(values[0]);
                 const maxPrice = parseInt(values[1]);
 
-                changeSelectedField('price', minPrice + '-' + maxPrice, renderPrice(minPrice) + '-' + renderPrice(maxPrice));
+                changeSelectedField('price', minPrice + '-' + maxPrice, utils.wphbRenderPrice(minPrice) + '-' + utils.wphbRenderPrice(maxPrice));
             });
         }
     }

@@ -3622,7 +3622,7 @@ __webpack_require__.r(__webpack_exports__);
       const tab_id = $(this).attr('href');
       hb_single_tab_details.hide();
       hb_single_details_content.find(tab_id).fadeIn();
-      return false;
+      // return false;
     });
     $('.hb-rating-input').rating();
     $('#commentform').submit(function () {
@@ -3742,7 +3742,8 @@ __webpack_require__.r(__webpack_exports__);
   };
 })(jQuery);
 'use strict';
-let datePickerCheckIn, datePickerCheckOut, datePickerRange;
+
+// let datePickerCheckIn, datePickerCheckOut, datePickerRange;
 const wphbDatePicker = () => {
   const elFormTables = document.querySelectorAll('.hb-form-table');
   if (!elFormTables.length) {
@@ -3756,7 +3757,7 @@ const wphbDatePicker = () => {
     const dateNow = new Date();
     const dateTomorrow = new Date(dateNow.setDate(dateNow.getDate() + 1));
     const minBookingDateNumber = hotel_settings.min_booking_date > 0 ? parseInt(hotel_settings.min_booking_date) : 1;
-    if (elDateCheckIn && !elDateCheckIn.closest('.hb-form-check-in-check-out')) {
+    if (elDateCheckIn && elDateCheckOut && !elDateCheckIn.closest('.hb-form-check-in-check-out')) {
       // Check in date
       const optionCheckIn = {
         dateFormat: 'Y/m/d',
@@ -3772,16 +3773,14 @@ const wphbDatePicker = () => {
             const dateSelected = selectedDates[0];
             datePickerCheckOut.clear();
             const dateNext = new Date(dateSelected.setDate(dateSelected.getDate() + minBookingDateNumber));
-            console.log(dateNext);
+            elDateCheckOut.focus();
             datePickerCheckOut.set('minDate', dateNext);
-            //datePickerCheckOut.set( 'date', dateNext );
             datePickerCheckOut.open();
           }
         }
       };
-      datePickerCheckIn = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elDateCheckIn, optionCheckIn);
-    }
-    if (elDateCheckOut && !elDateCheckOut.closest('.hb-form-check-in-check-out')) {
+      const datePickerCheckIn = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elDateCheckIn, optionCheckIn);
+
       // Check out date
       const optionCheckout = {
         dateFormat: 'Y/m/d',
@@ -3793,7 +3792,7 @@ const wphbDatePicker = () => {
         //defaultDate: dateTomorrow,
         onChange(selectedDates, dateStr, instance) {}
       };
-      datePickerCheckOut = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elDateCheckOut, optionCheckout);
+      const datePickerCheckOut = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elDateCheckOut, optionCheckout);
     }
     if (elDateRange && elDateRange.closest('.hb-form-check-in-check-out')) {
       // Check in, out dates
@@ -3820,7 +3819,7 @@ const wphbDatePicker = () => {
         },
         onChange(selectedDates, dateStr, instance) {}
       };
-      datePickerRange = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elDateRange, optionRange);
+      const datePickerRange = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elDateRange, optionRange);
       if (elDateCheckInOut) {
         elDateCheckInOut.addEventListener('click', e => {
           e.preventDefault();
