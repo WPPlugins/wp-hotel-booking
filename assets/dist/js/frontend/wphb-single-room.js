@@ -3026,8 +3026,7 @@ let modalCheckDates;
 const className = {
   'elBtnsCalendarPricing': '.wphb-room-calendar-pricing-buttons'
 };
-let elHotelBookingRoom, elTmplDateAvailable, elAddToCart, elForm, roomCalendarPricing, roomPricing, elBtnsCalendarPricing, roomDateRangeSelector;
-const dataSend = {};
+let elHotelBookingRoom, elTmplDateAvailable, elAddToCart, elForm, roomCalendarPricing, roomPricing, elBtnsCalendarPricing, roomDateRangeSelector, minEndDatePlan;
 const toYmdLocal = date => {
   const z = n => ('0' + n).slice(-2);
   return date.getFullYear() + '/' + z(date.getMonth() + 1) + '/' + z(date.getDate());
@@ -3238,6 +3237,7 @@ const calendarPricing = () => {
     if (elForm && elForm.querySelector('input[name="check_in_date"]').value && elForm.querySelector('input[name="check_out_date"]').value) {
       calendarDefaultDate = [elForm.querySelector('input[name="check_in_date"]').value, elForm.querySelector('input[name="check_out_date"]').value];
     }
+    let showMonths = window.innerWidth >= 992 ? 2 : 1;
     roomCalendarPricing = (0,flatpickr__WEBPACK_IMPORTED_MODULE_0__["default"])(elRoomCalendarPricing, {
       dateFormat: 'Y/m/d',
       mode: 'range',
@@ -3245,9 +3245,18 @@ const calendarPricing = () => {
       inline: true,
       disable: blockDates,
       defaultDate: calendarDefaultDate,
-      showMonths: 2,
+      showMonths: showMonths,
       locale: {
         firstDayOfWeek: 1
+      },
+      onDayCreate: function (dObj, dStr, fpInstance, dayElem) {
+        if (!minEndDatePlan) return;
+        const date = dayElem.dateObj;
+        // disable dates which smaller than minEndDatePlan
+        if (date < minEndDatePlan) {
+          dayElem.classList.add('flatpickr-disabled');
+          dayElem.setAttribute('aria-disabled', 'true');
+        }
       },
       onReady: function (selectedDates, dateStr, instance) {
         let month = instance.currentMonth + 1,
@@ -3259,6 +3268,13 @@ const calendarPricing = () => {
         }
       },
       onChange: function (selectedDates, dateStr, instance) {
+        if (selectedDates.length === 1) {
+          const start = selectedDates[0];
+          minEndDatePlan = new Date(start);
+          minEndDatePlan.setDate(minEndDatePlan.getDate() + hotel_settings.min_booking_date);
+          // redraw to trigger onDayCreate
+          instance.redraw();
+        }
         setCalendarDatePrice(instance, roomPricing);
       },
       onMonthChange: function (selectedDates, dateStr, instance) {
@@ -3327,20 +3343,6 @@ const decodeHtmlEntity = str => {
 const wphbRoomCheckDates = formCheckDate => {
   const elBtnCheck = formCheckDate.querySelector('button[type=submit]');
   let elLoading = formCheckDate.querySelector('.wphb-icon');
-  const data = new FormData(formCheckDate);
-  for (const pair of data.entries()) {
-    const key = pair[0]; // Get the field name
-    if (key === 'wpbh-dates-block') continue;
-    const value = pair[1]; // Get the field value
-
-    dataSend[key] = value;
-  }
-  const dateSendFrom = new FormData();
-  Object.entries(dataSend).forEach(([key, value]) => {
-    dateSendFrom.append(key, value);
-  });
-  // For case theme override file, not have nonce
-  dateSendFrom.append('nonce', hotel_settings.nonce);
   if (!elLoading) {
     elBtnCheck.insertAdjacentHTML('afterbegin', '<span class="dashicons dashicons-update hide wphb-icon"></span>');
     elLoading = elBtnCheck.querySelector('.wphb-icon');
@@ -3362,14 +3364,7 @@ const wphbRoomCheckDates = formCheckDate => {
   };
 
   // Send to sever
-  const option = {
-    method: 'POST',
-    headers: {},
-    body: dateSendFrom
-  };
-  if (0 !== parseInt(hotel_settings.user_id)) {
-    option.headers['X-WP-Nonce'] = hotel_settings.nonce;
-  }
+  const option = handleBookingFormData(formCheckDate);
   fetch(hotel_settings.ajax, option).then(response => response.json()).then(res => {
     const {
       status,
@@ -3426,16 +3421,7 @@ const wphbRoomCheckDates = formCheckDate => {
 };
 const wphbRoomAddToCart = formAddToCart => {
   const elBtnSubmit = formAddToCart.querySelector('button[type=submit]');
-  const elLoading = formAddToCart.querySelector('.wphb-icon');
-  const data = new FormData(formAddToCart);
-  for (const pair of data.entries()) {
-    const key = pair[0]; // Get the field name
-    // remove block dates date when add to cart
-    if (key === 'wpbh-dates-block') continue;
-    const value = pair[1]; // Get the field value
-
-    dataSend[key] = value;
-  }
+  const elLoading = elBtnSubmit.querySelector('.wphb-icon');
   const showErrors = message => {
     const elMesErrors = formAddToCart.querySelectorAll('.hotel_booking_room_errors');
     if (elMesErrors) {
@@ -3448,20 +3434,9 @@ const wphbRoomAddToCart = formAddToCart => {
       formAddToCart.querySelector('.hotel_booking_room_errors').remove();
     }, 2500);
   };
-  const dateSendFrom = new FormData();
-  Object.entries(dataSend).forEach(([key, value]) => {
-    dateSendFrom.append(key, value);
-  });
 
   // Send to sever
-  const option = {
-    method: 'POST',
-    headers: {},
-    body: dateSendFrom
-  };
-  if (0 !== parseInt(hotel_settings.user_id)) {
-    option.headers['X-WP-Nonce'] = hotel_settings.nonce;
-  }
+  const option = handleBookingFormData(formAddToCart);
   elBtnSubmit.setAttribute('disabled', 'disabled');
   elLoading.classList.remove('hide');
   elLoading.classList.toggle('loading');
@@ -3485,6 +3460,7 @@ const wphbRoomAddToCart = formAddToCart => {
   });
 };
 const handleBookingFormData = form => {
+  let dataSend = {};
   const data = new FormData(form);
   for (const pair of data.entries()) {
     const key = pair[0];
@@ -3493,16 +3469,18 @@ const handleBookingFormData = form => {
 
     dataSend[key] = value;
   }
-  const dateSendFrom = new FormData();
+  const dataSendFrom = new FormData();
   Object.entries(dataSend).forEach(([key, value]) => {
-    dateSendFrom.append(key, value);
+    dataSendFrom.append(key, value);
   });
+  // For case theme override file, not have nonce
+  dataSendFrom.append('nonce', hotel_settings.nonce);
 
   // Send to sever
   const option = {
     method: 'POST',
     headers: {},
-    body: dateSendFrom
+    body: dataSendFrom
   };
   if (0 !== parseInt(hotel_settings.user_id)) {
     option.headers['X-WP-Nonce'] = hotel_settings.wphb_rest_nonce;
@@ -3624,6 +3602,7 @@ document.addEventListener('click', function (e) {
     modalPreview.open();
   } else if (target.classList.contains('hb-btn-cancel')) {
     if (undefined !== roomCalendarPricing) {
+      minEndDatePlan = false;
       roomCalendarPricing.clear();
     }
   } else if (target.classList.contains('hb-btn-apply')) {

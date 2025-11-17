@@ -3,7 +3,7 @@ Contributors: thimpress, leehld, phamtungpth, thoakim
 Donate link: https://thimpress.com/
 Tags: hotel booking, reservation, booking system, room management, accommodation
 Tested up to: 6.8
-Stable tag: 2.2.4
+Stable tag: 2.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ Yes.
 
 == Changelog ==
 
+= 2.2.5 (20205-11-17) =
+~ Fixed: responsive calendar in tablet and mobile.
+~ Fixed: minor bugs.
+
 = 2.2.4 (20205-11-13) =
 ~ Feature: external link.
 ~ Tweak: hotel_booking_get_room_available function.
@@ -96,7 +100,6 @@ Yes.
 ~ Remove setting "Single Purchase".
 ~ Remove setting set "Search Page".
 ~ Remove setting "Max Adults Rooms".
-~ Update slug "rooms" archive Rooms to slug of page was set on the settings "Rooms Page", 
 
 = 2.2.3 (2025-08-18) =
 ~ Fixed: security.

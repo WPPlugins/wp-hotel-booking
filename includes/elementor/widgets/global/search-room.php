@@ -608,7 +608,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 	protected function hb_render_adults($settings, $classes) {
 		$adults         = hb_get_request( 'adults_capacity', hb_get_request( 'adults', 1 ) );
 		$label_adults   = !empty($settings['label_field']) ? $settings['label_field'] : esc_html__('Adults', 'wp-hotel-booking');
-
+		
 		if ( $settings['layout_guest'] == 'select') {
 		?>
 			<li class="hb-form-field <?php echo esc_attr($classes); ?>">
@@ -624,7 +624,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 						array(
 							'name'              => 'adults_capacity',
 							'min'               => 1,
-							'max'               => hb_get_max_capacity_of_rooms(),
+							'max'               => 10,
 							'show_option_none'  => $label_adults,
 							'selected'          => $adults,
 							'option_none_value' => 0,
@@ -645,7 +645,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 					<div class="label"><?php echo $label_adults; ?></div>
 				<?php endif; ?>
 				<div id="adults" class="hb-form-field-input hb_input_field">
-					<input type="text" id="number" class="adults-input" value="<?php echo esc_attr($adults) ?>" readonly />
+					<input type="text" class="adults-input" value="<?php echo esc_attr($adults) ?>" readonly />
 					<span><?php echo $label_adults; ?></span>
 				</div>
 				<div class="hb-form-field-list nav-adults">
@@ -658,7 +658,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 								array(
 									'name'              => 'adults_capacity',
 									'min'               => 1,
-									'max'               => hb_get_max_capacity_of_rooms(),
+									'max'               => 10,
 									'selected'          => $adults,
 									'option_none_value' => '',
 									'options'           => hb_get_capacity_of_rooms(),
@@ -713,7 +713,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 					<div class="label"><?php echo $label_child; ?></div>
 				<?php endif; ?>
 				<div id="child" class="hb-form-field-input hb_input_field">
-					<input type="text" id="number" class="child-input" value="<?php echo esc_attr($max_child) ?>" readonly />
+					<input type="text" class="child-input" value="<?php echo esc_attr($max_child) ?>" readonly />
 					<span><?php echo $label_child; ?></span>
 				</div>
 				<div class="hb-form-field-list nav-children">
@@ -780,15 +780,15 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 				<div class="label"><?php echo $label; ?></div>
 				<?php endif; ?>
 				<div id="number-of-rooms" class="hb-form-field-input hb_input_field">
-					<input type="text" id="number" class="room-input" value="<?php echo esc_attr($quantity); ?>" readonly />
+					<input type="text" class="number-of-rooms-input" value="<?php echo esc_attr($quantity); ?>" readonly />
 					<span><?php echo $label; ?></span>
 				</div>
-				<div class="hb-form-field-list nav-children">
+				<div class="hb-form-field-list nav-number-of-rooms">
 					<span class="name"><?php echo $label; ?></span>
 					
 					<div class="number-box">
 						<span class="number-icons goDown"><i class="fa fa-minus"></i></span>
-						<span class="hb-guest-field room-number">
+						<span class="hb-guest-field room-qty-number">
 							<?php
 							hb_dropdown_numbers(
 								array(
