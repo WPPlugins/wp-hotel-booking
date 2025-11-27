@@ -95,7 +95,6 @@ class Elementor {
 			if ( $type !== 'single-room' ) {
 				unset( $widgets['single-room'] );
 			}
-			
 		}
 
 		$widgets = array_merge_recursive( $widget_default, $widgets );

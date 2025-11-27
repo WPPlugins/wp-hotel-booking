@@ -608,7 +608,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 	protected function hb_render_adults($settings, $classes) {
 		$adults         = hb_get_request( 'adults_capacity', hb_get_request( 'adults', 1 ) );
 		$label_adults   = !empty($settings['label_field']) ? $settings['label_field'] : esc_html__('Adults', 'wp-hotel-booking');
-		
+
 		if ( $settings['layout_guest'] == 'select') {
 		?>
 			<li class="hb-form-field <?php echo esc_attr($classes); ?>">
@@ -785,7 +785,7 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 				</div>
 				<div class="hb-form-field-list nav-number-of-rooms">
 					<span class="name"><?php echo $label; ?></span>
-					
+
 					<div class="number-box">
 						<span class="number-icons goDown"><i class="fa fa-minus"></i></span>
 						<span class="hb-guest-field room-qty-number">
@@ -797,13 +797,13 @@ class Thim_Ekit_Widget_Search_Room extends Widget_Base {
 									'max'               => 10,
 									'option_none_value' => 0,
 									'selected'          => $quantity,
-								)	
+								)
 							);
 							?>
 						</span>
 						<span class="number-icons goUp"><i class="fa fa-plus"></i></span>
 					</div>
-					
+
 				</div>
 			</li>
 			<?php

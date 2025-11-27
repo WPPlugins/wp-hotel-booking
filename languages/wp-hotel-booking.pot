@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the WP Hotel Booking plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Hotel Booking 2.2.5\n"
+"Project-Id-Version: WP Hotel Booking 2.2.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-hotel-booking\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-17T11:58:45+03:00\n"
+"POT-Creation-Date: 2025-11-27T11:45:47+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-hotel-booking\n"
@@ -2274,11 +2274,11 @@ msgstr ""
 msgid "Room Page"
 msgstr ""
 
-#: includes/elementor/modules/class-init.php:119
+#: includes/elementor/modules/class-init.php:118
 msgid "Thim Archive Room"
 msgstr ""
 
-#: includes/elementor/modules/class-init.php:123
+#: includes/elementor/modules/class-init.php:122
 msgid "Thim Single Room"
 msgstr ""
 
@@ -3456,13 +3456,13 @@ msgstr ""
 
 #: includes/plugins/wp-hotel-booking-extra/inc/functions.php:144
 #: includes/plugins/wp-hotel-booking-extra/inc/wphb-extra-functions.php:186
-#: includes/wphb-core-functions.php:292
+#: includes/wphb-core-functions.php:299
 msgid "Trip"
 msgstr ""
 
 #: includes/plugins/wp-hotel-booking-extra/inc/functions.php:145
 #: includes/plugins/wp-hotel-booking-extra/inc/wphb-extra-functions.php:187
-#: includes/wphb-core-functions.php:293
+#: includes/wphb-core-functions.php:300
 msgid "Number"
 msgstr ""
 
@@ -3794,6 +3794,12 @@ msgstr ""
 
 #: includes/wphb-core-functions.php:116
 msgid "This room is not available!"
+msgstr ""
+
+#. translators: %s: plugin version number
+#: includes/wphb-core-functions.php:279
+#, php-format
+msgid "<strong>WP Hotel Booking</strong> plugin version %s is an upgrade of <strong>TP Hotel Booking</strong> plugin. Please deactivate and delete <strong>TP Hotel Booking/TP Hotel Booking add-ons</strong> and replace by <strong>WP Hotel Booking/WP Hotel Booking add-ons</strong>."
 msgstr ""
 
 #: includes/wphb-functions.php:300
