@@ -4,7 +4,7 @@
  * Plugin URI: http://thimpress.com/
  * Description: Full of professional features for a booking room system
  * Author: ThimPress
- * Version: 2.2.7
+ * Version: 2.2.8
  * Author URI: http://thimpress.com
  * Text Domain: wp-hotel-booking
  * Domain Path: /languages/
@@ -482,7 +482,7 @@ class WP_Hotel_Booking {
 		);
 		wp_register_script(
 			'wp-admin-room-filter',
-			$this->plugin_url( "assets/js/admin/room-filter{$min}.js" ),
+			$this->plugin_url( "assets/js/admin/room-filter.js" ),
 			array_merge( $dependencies, array() ),
 			$v_rand
 		);
