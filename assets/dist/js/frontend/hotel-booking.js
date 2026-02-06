@@ -3575,7 +3575,8 @@ __webpack_require__.r(__webpack_exports__);
         type: 'post',
         dataType: 'html',
         data: {
-          action: 'hotel_booking_remove_coupon'
+          action: 'hotel_booking_remove_coupon',
+          nonce: hotel_settings.nonce
         },
         beforeSend() {
           table.hb_overlay_ajax_start();
